@@ -157,12 +157,14 @@ html[lang="en"] .intro h1 {
   line-height: 1.72;
 }
 
-.games {
+.games,
+.apps {
   padding-block: 1.05rem clamp(3.5rem, 7vw, 6.5rem);
   border-top: 1px solid var(--line);
 }
 
-.games h2 {
+.games h2,
+.apps h2 {
   margin: 0 0 1rem;
   font-size: 0.9375rem;
   font-weight: 750;
@@ -267,6 +269,67 @@ html[lang="en"] .intro h1 {
   text-decoration-color: currentColor;
 }
 
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 3.3vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-card {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 0.9rem;
+  padding-block: 1rem 0.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.app-icon {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22%;
+}
+
+.app-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+
+.app-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+
+.app-card p {
+  max-width: 34ch;
+  margin: 0.25rem 0 0.45rem;
+  color: var(--quiet);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.app-card .store-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.35em;
+  margin-block-start: auto;
+  color: var(--rust);
+  font-size: 0.875rem;
+  font-weight: 750;
+}
+
+.app-card .store-link:hover {
+  color: var(--ink);
+}
+
 .studio {
   background: var(--footer);
   color: var(--footer-ink);
@@ -329,6 +392,10 @@ html[lang="en"] .intro h1 {
   .intro h1 {
     font-size: clamp(3rem, 11vw, 5.4rem);
   }
+
+  .app-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 37rem) {
@@ -340,6 +407,10 @@ html[lang="en"] .intro h1 {
   .game-grid {
     grid-template-columns: 1fr;
     gap: 2.125rem;
+  }
+
+  .app-grid {
+    grid-template-columns: 1fr;
   }
 }
 
