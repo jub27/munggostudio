@@ -237,7 +237,8 @@ html[lang="en"] .intro h1 {
   margin-block: auto 0.6rem;
 }
 
-.game-links a {
+.game-links a,
+.app-links a {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
@@ -259,12 +260,14 @@ html[lang="en"] .intro h1 {
   color: var(--rust);
 }
 
-.game-links .detail-link {
+.game-links .detail-link,
+.app-links .detail-link {
   color: var(--quiet);
   text-decoration-color: var(--line);
 }
 
-.game-links .detail-link:hover {
+.game-links .detail-link:hover,
+.app-links .detail-link:hover {
   color: var(--rust);
   text-decoration-color: currentColor;
 }
@@ -315,18 +318,20 @@ html[lang="en"] .intro h1 {
   line-height: 1.6;
 }
 
-.app-card .store-link {
-  display: inline-flex;
-  min-height: 2.75rem;
+.app-links {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.35em;
+  gap: 0 0.8rem;
   margin-block-start: auto;
+}
+
+.app-links .store-link {
   color: var(--rust);
-  font-size: 0.875rem;
   font-weight: 750;
 }
 
-.app-card .store-link:hover {
+.app-links .store-link:hover {
   color: var(--ink);
 }
 
