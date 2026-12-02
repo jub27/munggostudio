@@ -29,7 +29,8 @@ curl --fail --silent --show-error --location --retry 3 \
 tr -d '\r' < "$output/app-ads.txt" | grep -Eq '^google\.com, *pub-[0-9]{16}, *DIRECT, *[0-9a-f]{16}$'
 
 for file in CNAME index.html apps/index.html en/index.html en/apps/index.html \
-  zh-hans/index.html zh-hans/apps/index.html zh-hant/index.html zh-hant/apps/index.html \
+  zh-hans/index.html zh-hans/apps/index.html zh-hans/apps/carscreen/index.html zh-hans/apps/carscreen/widgets.jpg \
+  zh-hant/index.html zh-hant/apps/index.html \
   baekyagwan/support.html baekyagwan/privacy.html heroes-keep-out/support/index.html heroes-keep-out/privacy/index.html; do
   test -s "$output/$file"
 done
