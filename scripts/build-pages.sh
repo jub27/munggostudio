@@ -28,7 +28,9 @@ curl --fail --silent --show-error --location --retry 3 \
   https://raw.githubusercontent.com/jub27/jub27.github.io/main/app-ads.txt -o "$output/app-ads.txt"
 tr -d '\r' < "$output/app-ads.txt" | grep -Eq '^google\.com, *pub-[0-9]{16}, *DIRECT, *[0-9a-f]{16}$'
 
-for file in CNAME index.html baekyagwan/support.html baekyagwan/privacy.html heroes-keep-out/support/index.html heroes-keep-out/privacy/index.html; do
+for file in CNAME index.html apps/index.html en/index.html en/apps/index.html \
+  zh-hans/index.html zh-hans/apps/index.html zh-hant/index.html zh-hant/apps/index.html \
+  baekyagwan/support.html baekyagwan/privacy.html heroes-keep-out/support/index.html heroes-keep-out/privacy/index.html; do
   test -s "$output/$file"
 done
 

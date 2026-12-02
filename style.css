@@ -21,6 +21,14 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+html:lang(zh-Hans) {
+  --sans: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+html:lang(zh-Hant) {
+  --sans: system-ui, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif;
+}
+
 body {
   margin: 0;
   color: var(--ink);
@@ -109,6 +117,7 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: clamp(0.6rem, 2.7vw, 2.3rem);
+  margin-inline-start: auto;
   font-size: 0.875rem;
   font-weight: 630;
 }
@@ -120,9 +129,38 @@ a:hover {
   text-decoration: none;
 }
 
-.site-nav .locale-switch {
+.locale-nav {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 0.625rem;
+  font-size: 0.8125rem;
+}
+
+.locale-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.locale-options a,
+.locale-options [aria-current] {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  padding-inline: 0.4rem;
+  white-space: nowrap;
+}
+
+.locale-switch {
   color: var(--rust);
-  text-decoration: underline;
+}
+
+.locale-options [aria-current] {
+  color: var(--ink);
+  font-weight: 750;
 }
 
 .intro {
@@ -146,6 +184,12 @@ html[lang="en"] .intro h1 {
   font-weight: 400;
   letter-spacing: -0.063em;
   line-height: 0.94;
+}
+
+html:lang(zh) .intro h1 {
+  font-size: clamp(2.4rem, 6.8vw, 5.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
 }
 
 .intro p {
@@ -403,6 +447,29 @@ html[lang="en"] .intro h1 {
   }
 }
 
+@media (max-width: 42rem) {
+  .site-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .site-nav {
+    justify-content: flex-end;
+  }
+
+  .locale-nav {
+    grid-column: 1 / -1;
+    border-block-start: 1px solid var(--line);
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+
+  .locale-options {
+    margin-inline-start: -0.4rem;
+  }
+}
+
 @media (max-width: 37rem) {
   .site-nav {
     gap: 0.65rem;
@@ -421,7 +488,7 @@ html[lang="en"] .intro h1 {
 
 @media (max-width: 21rem) {
   .site-header {
-    gap: 0.35rem;
+    column-gap: 0.35rem;
   }
 
   .site-nav {
