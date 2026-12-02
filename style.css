@@ -482,3 +482,43 @@ html[lang="en"] .intro h1 {
   font-size: 0.875rem;
   font-weight: 650;
 }
+
+.catalog .app-scan {
+  display: none;
+}
+
+@media (min-width: 48rem) and (any-pointer: fine) {
+  .catalog .app-grid:has(.app-scan[open]) {
+    align-items: start;
+  }
+
+  .catalog .app-scan {
+    display: block;
+    max-width: 100%;
+  }
+
+  .app-scan summary {
+    min-block-size: 2.75rem;
+    padding-block: 0.65rem;
+    color: var(--quiet);
+    cursor: pointer;
+    font-size: 0.875rem;
+  }
+
+  .app-scan summary:hover {
+    color: var(--rust);
+  }
+
+  .app-scan summary:focus-visible {
+    outline: 2px solid var(--rust);
+    outline-offset: 4px;
+  }
+
+  .app-scan img {
+    display: block;
+    width: 9rem;
+    max-width: 100%;
+    height: auto;
+    margin-block-end: 0.5rem;
+  }
+}
