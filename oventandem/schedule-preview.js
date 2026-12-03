@@ -7,6 +7,12 @@ const scheduleLabels = {
     clear: 'No hands-on steps overlap.',
     conflict: (minutes, start, end) => `Shaping overlaps for ${minutes} minutes, ${start}–${end}.`,
   },
+  fi: {
+    locale: 'fi-FI',
+    previous: 'edellisenä päivänä ',
+    clear: 'Taikinat muotoillaan eri aikaan.',
+    conflict: (minutes, start, end) => `Molempia taikinoita pitäisi muotoilla yhtä aikaa ${minutes} minuutin ajan (klo ${start}–${end}).`,
+  },
   ko: {
     locale: 'ko-KR',
     previous: '전날 ',
