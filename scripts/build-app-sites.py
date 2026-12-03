@@ -21,6 +21,7 @@ APPS = [
     ('bakeordercost', 'BakeOrder Cost', '베이킹 주문 원가 계산', 'Costing bakery orders', '烘焙订单成本', '烘焙訂單成本'),
     ('mattealbum', 'Matte Album', 'TV용 4K 사진 앨범', '4K photo albums for your TV', '电视用 4K 相册', '電視用 4K 相簿'),
     ('trumpetlongtones', 'Trumpet Long Tones', '트럼펫 롱톤 연습', 'Trumpet long-tone practice', '小号长音练习', '小號長音練習'),
+    ('chalkturns', 'ChalkTurns', '모둠 편성과 발표자 뽑기', 'Classroom groups and speaking turns', '课堂分组与发言轮次', '課堂分組與發言輪次'),
 ]
 LANGS = [
     ('ko', '', '한국어', '앱 도움말', '앱을 선택해 사용법과 개인정보 처리방침을 확인하세요.', '스튜디오'),
@@ -44,6 +45,7 @@ GUIDE_TARGETS = {
         'bakeordercost': '#ko',
         'mattealbum': '#ko',
         'trumpetlongtones': 'ko/',
+        'chalkturns': 'ko/',
     },
     'en': {'bakeordercost': '#en', 'mattealbum': '#en'},
     'zh-Hans': {'carscreen': 'zh-hans/', 'nookspan': 'zh-hans/', 'oventandem': 'zh-hans/'},
