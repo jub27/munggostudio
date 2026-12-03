@@ -1,0 +1,18 @@
+{
+  "name": "munggostudio-website",
+  "main": "scripts/studio-worker.js",
+  "compatibility_date": "2026-11-17",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "munggostudio.com/*", "zone_name": "munggostudio.com" },
+    { "pattern": "www.munggostudio.com/*", "zone_name": "munggostudio.com" }
+  ],
+  "assets": {
+    "directory": "./.studio-build/public",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": true
+  }
+}

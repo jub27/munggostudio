@@ -3,51 +3,42 @@ set -euo pipefail
 
 output=${1:?Pass an empty output directory}
 mkdir -p "$output"
-output=$(cd "$output" && pwd)
 if [[ -n "$(ls -A "$output")" ]]; then
   echo 'The output directory must be empty.' >&2
   exit 1
 fi
 
-scratch=$(mktemp -d)
-trap 'rm -rf "$scratch"' EXIT
 site_root=$(cd "$(dirname "$0")/.." && pwd)
-git -C "$site_root" archive HEAD -- . ':!scripts' ':!.github' ':!README.md' ':!wrangler.apps.jsonc' ':!.gitignore' | tar -x -C "$output"
+cp "$site_root/CNAME" "$output/CNAME"
 
-copy_game() {
-  local repository=$1 directory=$2
-  git clone --quiet --depth 1 "https://github.com/jub27/$repository.git" "$scratch/$repository"
-  mkdir -p "$output/$directory"
-  git -C "$scratch/$repository" archive HEAD -- . ':!.github' ':!README.md' ':!.nojekyll' | tar -x -C "$output/$directory"
-}
+cat > "$output/index.html" <<'HTML'
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>MungGo Studio</title>
+</head>
+<body>
+  <a id="studio" href="https://munggostudio.com/">Open MungGo Studio</a>
+  <script>
+    const destination = new URL('https://munggostudio.com/');
+    const oldProjectPath = /^\/munggostudio(?:\/|$)/;
+    destination.pathname = location.hostname === 'jub27.github.io'
+      ? location.pathname.replace(oldProjectPath, '/')
+      : location.pathname;
+    destination.search = location.search;
+    destination.hash = location.hash;
+    document.getElementById('studio').href = destination.href;
 
-python3 "$site_root/scripts/build-app-sites.py" --studio-aliases "$output"
+    // A cached DNS entry may still send the official hostname to GitHub Pages.
+    if (location.hostname !== destination.hostname) {
+      location.replace(destination.href);
+    }
+  </script>
+</body>
+</html>
+HTML
 
-copy_game baekyagwan-support baekyagwan
-copy_game heroes-keep-out heroes-keep-out
-
-curl --fail --silent --show-error --location --retry 3 \
-  https://raw.githubusercontent.com/jub27/jub27.github.io/main/app-ads.txt -o "$output/app-ads.txt"
-tr -d '\r' < "$output/app-ads.txt" | grep -Eq '^google\.com, *pub-[0-9]{16}, *DIRECT, *[0-9a-f]{16}$'
-
-for file in CNAME index.html apps/index.html en/index.html en/apps/index.html \
-  zh-hans/index.html zh-hans/apps/index.html zh-hans/apps/carscreen/index.html zh-hans/apps/carscreen/widgets.jpg \
-  zh-hant/index.html zh-hant/apps/index.html \
-  baekyagwan/support.html baekyagwan/privacy.html heroes-keep-out/support/index.html heroes-keep-out/privacy/index.html; do
-  test -s "$output/$file"
-done
-
-# A scheduled build only deploys when the assembled public files change.
-python3 - "$output" <<'PY'
-from hashlib import sha256
-from pathlib import Path
-import sys
-
-root = Path(sys.argv[1])
-digest = sha256()
-for path in sorted(root.rglob('*')):
-    if path.is_file():
-        digest.update(path.relative_to(root).as_posix().encode() + b'\0')
-        digest.update(sha256(path.read_bytes()).digest())
-(root / 'site-revision.txt').write_text(digest.hexdigest() + '\n')
-PY
+cp "$output/index.html" "$output/404.html"

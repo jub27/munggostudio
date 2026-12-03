@@ -65,36 +65,40 @@ def build(out):
     (out/'_headers').write_text('/*\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n')
     (out/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+DOMAIN+'/sitemap.xml\n')
 
-def studio_aliases(out):
-    """Replace the app copies in the studio's staging output with forwarding pages."""
-    if out.resolve()==ROOT or not (out/'CNAME').is_file() or (out/'.git').exists():
-        raise SystemExit('Expected the assembled public studio staging directory.')
-    for slug, *_ in APPS:
-        directory=out/slug
-        pages=[page.relative_to(directory) for page in directory.rglob('*.html')]
-        if not pages:
-            raise SystemExit(f'Missing app pages for {slug}')
-        shutil.rmtree(directory)
-        for page in pages:
-            target=DOMAIN+'/'+slug+'/'+page.as_posix()
-            if page.name=='index.html':
-                target=target.removesuffix('index.html')
-            html_target=escape(target,quote=True)
-            forward='location.replace('+json.dumps(target)+'+location.search+location.hash)'
-            doc=f'<!doctype html><html lang="en"><meta charset="utf-8"><title>MungGo Studio</title><link rel="canonical" href="{html_target}"><script>{forward}</script><meta http-equiv="refresh" content="0;url={html_target}"><a href="{html_target}">Open the app website</a></html>\n'
-            (directory/page).parent.mkdir(parents=True,exist_ok=True)
-            (directory/page).write_text(doc)
+def build_studio(stage):
+    from hashlib import sha256
+    public = stage / 'public'
+    public.mkdir(parents=True, exist_ok=True)
+    for name in ('apps', 'en', 'zh-hans', 'zh-hant', 'assets', 'baekyagwan', 'heroes-keep-out'):
+        shutil.copytree(ROOT / name, public / name, ignore=shutil.ignore_patterns('.*'))
+    for name in ('index.html', 'robots.txt', 'sitemap.xml', 'style.css', 'app-ads.txt',
+                 'google29d24f20b576df13.html'):
+        shutil.copyfile(ROOT / name, public / name)
+    directories = sorted('/' + p.relative_to(public).as_posix().removesuffix('index.html')
+                         for p in public.rglob('index.html'))
+    routes = {'apps': [app[0] for app in APPS], 'directories': directories}
+    (stage / 'routes.json').write_text(json.dumps(routes, indent=2) + '\n')
+    (public / '_headers').write_text('/*\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n')
+    digest = sha256()
+    for file in sorted(public.rglob('*')):
+        if file.is_file():
+            digest.update(file.relative_to(public).as_posix().encode() + b'\0')
+            digest.update(sha256(file.read_bytes()).digest())
+    (public / 'site-revision.txt').write_text(digest.hexdigest() + '\n')
 
-def refresh_default():
-    destination=ROOT/'.app-sites-dist'
+def refresh_default(studio=False):
+    destination=ROOT/('.studio-build' if studio else '.app-sites-dist')
     if destination.exists():
-        signature=destination/'robots.txt'
+        signature=destination/('public/robots.txt' if studio else 'robots.txt')
         if destination.is_symlink() or not signature.is_file() or DOMAIN+'/sitemap.xml' not in signature.read_text():
             raise SystemExit(f'Unexpected files at {destination}')
     with tempfile.TemporaryDirectory(prefix='.app-site-build-',dir=ROOT) as temporary:
         stage=Path(temporary)
         current=stage/'current'
-        build(current)
+        if studio:
+            build_studio(current)
+        else:
+            build(current)
         previous=stage/'previous'
         if destination.exists():
             destination.rename(previous)
@@ -106,10 +110,11 @@ def refresh_default():
             raise
 
 if __name__=='__main__':
-    if len(sys.argv)==3 and sys.argv[1]=='--studio-aliases':
-        studio_aliases(Path(sys.argv[2]).resolve())
+    if sys.argv[1:]==['--studio']:
+        refresh_default(studio=True)
+    elif len(sys.argv)==2:
+        build(Path(sys.argv[1]).resolve())
+    elif len(sys.argv)==1:
+        refresh_default()
     else:
-        if len(sys.argv)>1:
-            build(Path(sys.argv[1]).resolve())
-        else:
-            refresh_default()
+        raise SystemExit('Use --studio or pass one empty output directory.')
