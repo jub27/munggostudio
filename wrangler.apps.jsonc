@@ -1,0 +1,8 @@
+{
+  "name": "munggostudio-app-sites",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "apps.munggostudio.com", "custom_domain": true }],
+  "assets": { "directory": "./.app-sites-dist", "not_found_handling": "none" }
+}

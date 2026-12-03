@@ -1,0 +1,89 @@
+"""Assemble the public app sites served by the studio's Cloudflare Worker."""
+from html import escape
+from pathlib import Path
+import shutil
+import json
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+DOMAIN = 'https://apps.munggostudio.com'
+# App directory, product name and short description in catalog language order.
+APPS = [
+    ('carscreen', 'CarScreen', 'CarPlay 위젯', 'CarPlay widgets', 'CarPlay 小组件', 'CarPlay 小工具'),
+    ('plicostep-support', 'PlicoStep', '안무 동선과 리허설', 'Dance formations and rehearsal', '舞蹈队形与排练', '舞蹈隊形與排練'),
+    ('nookspan', 'Nookspan', '가구 배치와 통로 폭', 'Furniture layouts and clearances', '家具布局与通道宽度', '家具配置與通道寬度'),
+    ('thimbletail', 'Thimbletail', '반려동물 십자수 도안', 'Pet cross-stitch patterns', '宠物十字绣图案', '寵物十字繡圖案'),
+    ('sillbeam', 'Sillbeam', '창문으로 드는 햇빛', 'Sunlight through a window', '窗边日照', '窗邊日照'),
+    ('oventandem', 'OvenTandem', '오븐 한 대로 굽는 일정', 'Single-oven baking schedules', '单烤箱烘焙时间表', '單烤箱烘焙時間表'),
+    ('groundreel', 'GroundReel', '방문별 현장 사진 기록', 'Site photos by visit', '按次记录现场照片', '依次記錄現場照片'),
+    ('patternslice', 'PatternSlice', '재봉 패턴 PDF 인쇄', 'Printing sewing pattern PDFs', '打印缝纫纸样 PDF', '列印縫紉紙樣 PDF'),
+    ('bakeordercost', 'BakeOrder Cost', '베이킹 주문 원가 계산', 'Costing bakery orders', '烘焙订单成本', '烘焙訂單成本'),
+    ('mattealbum', 'Matte Album', 'TV용 4K 사진 앨범', '4K photo albums for your TV', '电视用 4K 相册', '電視用 4K 相簿'),
+    ('trumpetlongtones', 'Trumpet Long Tones', '트럼펫 롱톤 연습', 'Trumpet long-tone practice', '小号长音练习', '小號長音練習'),
+]
+LANGS = [
+    ('ko', '', '한국어', '앱 도움말', '앱을 선택해 사용법과 개인정보 처리방침을 확인하세요.', '스튜디오'),
+    ('en', 'en/', 'English', 'App guides', 'Choose an app for instructions and privacy information.', 'Studio'),
+    ('zh-Hans', 'zh-hans/', '简体中文', '应用指南', '选择应用，查看使用说明和隐私政策。', '工作室'),
+    ('zh-Hant', 'zh-hant/', '繁體中文', 'App 指南', '選擇 App，查看使用說明與隱私權政策。', '工作室'),
+]
+
+def build(out):
+    if out.exists() and any(out.iterdir()):
+        raise SystemExit('Choose an empty output directory.')
+    out.mkdir(parents=True, exist_ok=True)
+    icons = out / 'catalog-assets'
+    icons.mkdir()
+    shutil.copyfile(ROOT/'scripts/app-directory.css', icons/'directory.css')
+    for slug, *_ in APPS:
+        assert (ROOT/slug/'index.html').is_file(), slug
+        shutil.copytree(ROOT/slug, out/slug, ignore=shutil.ignore_patterns('.*'))
+        icon = 'plicostep' if slug == 'plicostep-support' else slug
+        shutil.copyfile(ROOT/'assets/apps'/(icon+'.png'), icons/(icon+'.png'))
+    for n, (lang, path, label, title, intro, studio) in enumerate(LANGS):
+        nav = ' '.join(f'<a lang="{ln}" hreflang="{ln}" href="/{lp}"'+(' aria-current="page"' if ln==lang else '')+f'>{ll}</a>' for ln,lp,ll,*_ in LANGS)
+        tiles=[]
+        for slug, name, *captions in APPS:
+            icon='plicostep' if slug=='plicostep-support' else slug
+            url='/'+slug+'/'
+            if slug=='carscreen' and lang=='ko':
+                url+='ko/'
+            elif slug=='nookspan' and lang.startswith('zh'):
+                url+=lang.lower()+'/'
+            elif slug in ['mattealbum','bakeordercost'] and lang in ['en','ko']:
+                url+='#'+lang
+            tiles.append(f'<li><a href="{url}"><img src="/catalog-assets/{icon}.png" alt="" width="56" height="56"><span><strong>{name}</strong><small>{captions[n]}</small></span></a></li>')
+        head=f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} · MungGo Studio</title><link rel="canonical" href="{DOMAIN}/{path}"><link rel="stylesheet" href="/catalog-assets/directory.css">'
+        body=f'<header><a class="brand" href="https://munggostudio.com/{path}">MungGo Studio</a><nav aria-label="Language">{nav}</nav></header><main><h1>{title}</h1><p>{intro}</p><ul>{"".join(tiles)}</ul></main><footer><a href="https://munggostudio.com/{path}">{studio}</a><a href="mailto:contact@munggostudio.com">contact@munggostudio.com</a></footer>'
+        (out/path).mkdir(exist_ok=True)
+        (out/path/'index.html').write_text(head+'<body>'+body+'</body></html>\n')
+    urls=sorted(DOMAIN+'/'+f.relative_to(out).as_posix().removesuffix('index.html') for f in out.rglob('*.html'))
+    (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+escape(url)+'</loc></url>\n' for url in urls)+'</urlset>\n')
+    (out/'_headers').write_text('/*\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n')
+    (out/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+DOMAIN+'/sitemap.xml\n')
+
+def studio_aliases(out):
+    """Replace the app copies in the studio's staging output with forwarding pages."""
+    if out.resolve()==ROOT or not (out/'CNAME').is_file() or (out/'.git').exists():
+        raise SystemExit('Expected the assembled public studio staging directory.')
+    for slug, *_ in APPS:
+        directory=out/slug
+        pages=[page.relative_to(directory) for page in directory.rglob('*.html')]
+        if not pages:
+            raise SystemExit(f'Missing app pages for {slug}')
+        shutil.rmtree(directory)
+        for page in pages:
+            target=DOMAIN+'/'+slug+'/'+page.as_posix()
+            if page.name=='index.html':
+                target=target.removesuffix('index.html')
+            html_target=escape(target,quote=True)
+            forward='location.replace('+json.dumps(target)+'+location.search+location.hash)'
+            doc=f'<!doctype html><html lang="en"><meta charset="utf-8"><title>MungGo Studio</title><link rel="canonical" href="{html_target}"><script>{forward}</script><meta http-equiv="refresh" content="0;url={html_target}"><a href="{html_target}">Open the app website</a></html>\n'
+            (directory/page).parent.mkdir(parents=True,exist_ok=True)
+            (directory/page).write_text(doc)
+
+if __name__=='__main__':
+    if len(sys.argv)==3 and sys.argv[1]=='--studio-aliases':
+        studio_aliases(Path(sys.argv[2]).resolve())
+    else:
+        build(Path(sys.argv[1]).resolve() if len(sys.argv)>1 else ROOT/'.app-sites-dist')

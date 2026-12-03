@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://munggostudio.com/sitemap.xml
+Sitemap: https://apps.munggostudio.com/sitemap.xml

@@ -12,7 +12,7 @@ fi
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 site_root=$(cd "$(dirname "$0")/.." && pwd)
-git -C "$site_root" archive HEAD -- . ':!scripts' ':!.github' | tar -x -C "$output"
+git -C "$site_root" archive HEAD -- . ':!scripts' ':!.github' ':!README.md' ':!wrangler.apps.jsonc' ':!.gitignore' | tar -x -C "$output"
 
 copy_game() {
   local repository=$1 directory=$2
@@ -20,6 +20,8 @@ copy_game() {
   mkdir -p "$output/$directory"
   git -C "$scratch/$repository" archive HEAD -- . ':!.github' ':!README.md' ':!.nojekyll' | tar -x -C "$output/$directory"
 }
+
+python3 "$site_root/scripts/build-app-sites.py" --studio-aliases "$output"
 
 copy_game baekyagwan-support baekyagwan
 copy_game heroes-keep-out heroes-keep-out
