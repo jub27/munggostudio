@@ -4,6 +4,7 @@ from pathlib import Path
 import shutil
 import json
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = 'https://apps.munggostudio.com'
@@ -82,8 +83,31 @@ def studio_aliases(out):
             (directory/page).parent.mkdir(parents=True,exist_ok=True)
             (directory/page).write_text(doc)
 
+def refresh_default():
+    destination=ROOT/'.app-sites-dist'
+    if destination.exists():
+        signature=destination/'robots.txt'
+        if destination.is_symlink() or not signature.is_file() or DOMAIN+'/sitemap.xml' not in signature.read_text():
+            raise SystemExit(f'Unexpected files at {destination}')
+    with tempfile.TemporaryDirectory(prefix='.app-site-build-',dir=ROOT) as temporary:
+        stage=Path(temporary)
+        current=stage/'current'
+        build(current)
+        previous=stage/'previous'
+        if destination.exists():
+            destination.rename(previous)
+        try:
+            current.rename(destination)
+        except OSError:
+            if previous.exists():
+                previous.rename(destination)
+            raise
+
 if __name__=='__main__':
     if len(sys.argv)==3 and sys.argv[1]=='--studio-aliases':
         studio_aliases(Path(sys.argv[2]).resolve())
     else:
-        build(Path(sys.argv[1]).resolve() if len(sys.argv)>1 else ROOT/'.app-sites-dist')
+        if len(sys.argv)>1:
+            build(Path(sys.argv[1]).resolve())
+        else:
+            refresh_default()

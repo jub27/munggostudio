@@ -13,4 +13,4 @@ python3 scripts/build-app-sites.py
 wrangler deploy --config wrangler.apps.jsonc
 ```
 
-빌드 출력 폴더는 `.app-sites-dist/`입니다. 다음 빌드는 빈 출력 폴더로 시작합니다. 스튜디오 본 도메인의 앱별 HTML 경로는 앱 도메인의 같은 페이지로 연결됩니다.
+기본 빌드는 임시 폴더에서 모든 파일을 준비한 후 `.app-sites-dist/`를 교체합니다. 직접 출력 폴더를 지정할 때는 빈 경로를 사용합니다. 스튜디오 본 도메인의 앱별 HTML 경로는 앱 도메인의 같은 페이지로 연결됩니다.
