@@ -33,3 +33,10 @@ figcaption{margin:.45rem 0;color:#465447;font-size:.95rem}
 footer{border-top:1px solid #cccec0;border-bottom:0}
 [hidden]{display:none!important}
 @media(max-width:42rem){.layout{grid-template-columns:minmax(0,1fr)}figure img{max-width:15rem}}
+
+#uk-aida{max-width:43rem;margin-top:2.75rem;border-top:1px solid #b6bcae;padding-top:1.3rem}
+#uk-aida h2{margin:0;font-size:1.65rem}
+#uk-aida table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#uk-aida caption{text-align:left;font-weight:650;padding:.35rem 0 .5rem}
+#uk-aida th,#uk-aida td{text-align:left;padding:.45rem .55rem;border-bottom:1px solid #c8cfc4}
+#uk-aida th{background:#eaf0e4}
