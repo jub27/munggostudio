@@ -33,6 +33,7 @@ def build(out):
     if out.exists() and any(out.iterdir()):
         raise SystemExit('Choose an empty output directory.')
     out.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / 'app-ads.txt', out / 'app-ads.txt')
     icons = out / 'catalog-assets'
     icons.mkdir()
     shutil.copyfile(ROOT/'scripts/app-directory.css', icons/'directory.css')
