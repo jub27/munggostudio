@@ -16,6 +16,6 @@ python3 scripts/build-app-sites.py --studio
 wrangler deploy --config wrangler.studio.jsonc
 ```
 
-앱 도움말은 `munggostudio-app-sites`, 스튜디오 홈페이지는 `munggostudio-website` Worker가 담당합니다. 홈페이지의 Workers Routes는 대표 도메인과 `www` 웹 DNS 레코드에서 Cloudflare 프록시를 사용해야 적용됩니다. `app-ads.txt`와 검색 소유권 확인 HTML은 저장소 루트에서 관리하며 같은 URL에 배포합니다. 기존 게임의 지원·개인정보 페이지도 각 게임 폴더에서 직접 배포합니다.
+앱 도움말은 `munggostudio-app-sites`, 스튜디오 홈페이지는 `munggostudio-website` Worker가 제공합니다. 대표 도메인과 `www`는 Cloudflare 프록시를 통해 홈페이지 Worker에 연결됩니다. 저장소 루트의 `app-ads.txt`를 두 도메인의 `/app-ads.txt`에 함께 배포합니다. 검색 소유권 확인 HTML과 기존 게임의 지원·개인정보 페이지는 대표 도메인에 배포합니다.
 
-기존 GitHub 주소는 북마크와 이미 설치된 앱을 위한 이전 안내 경로입니다. 대표 도메인과 `www`의 공개 DNS 및 HTTPS 응답이 Cloudflare로 전환된 뒤 **Publish legacy studio links**를 수동 실행하면, 종전 GitHub Pages 배포는 이전 안내 파일로 교체됩니다.
+기존 GitHub 주소는 북마크와 이미 설치된 앱을 공식 도메인으로 연결합니다. 이전 안내 파일을 수정할 때만 **Publish legacy studio links**를 수동 실행합니다.
