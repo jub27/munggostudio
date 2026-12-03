@@ -166,3 +166,18 @@
     font-size: .9rem;
   }
 }
+
+.oven-guide {
+  max-width: 43rem;
+  margin: 5vh auto;
+  padding: 0 1.4rem;
+  color: #302820;
+  background: #fcf6ec;
+  font: 1.06rem/1.65 system-ui, sans-serif;
+}
+
+.oven-guide h1, .oven-guide h2 { font-family: Georgia, serif; }
+.oven-guide h1 { font-size: clamp(2rem, 9vw, 3rem); margin: .5em 0 .25em; }
+.oven-guide a { color: #853d20; overflow-wrap: anywhere; }
+.oven-guide .store-link { color: #fffaf3; }
+.oven-guide header, .oven-guide footer { padding: .7rem 0; }

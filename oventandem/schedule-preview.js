@@ -1,12 +1,32 @@
 const minutesPerDay = 24 * 60;
 
+const scheduleLabels = {
+  en: {
+    locale: 'en-US',
+    previous: 'Previous day ',
+    clear: 'No hands-on steps overlap.',
+    conflict: (minutes, start, end) => `Shaping overlaps for ${minutes} minutes, ${start}–${end}.`,
+  },
+  ko: {
+    locale: 'ko-KR',
+    previous: '전날 ',
+    clear: '손작업이 겹치지 않습니다.',
+    conflict: (minutes, start, end) => `성형이 ${minutes}분 겹칩니다. ${start}~${end}`,
+  },
+  'pt-BR': {
+    locale: 'pt-BR',
+    previous: 'véspera, ',
+    clear: 'As etapas de modelagem acontecem em horários diferentes.',
+    conflict: (minutes, start, end) => `As duas massas precisam ser modeladas ao mesmo tempo por ${minutes} minutos (${start}–${end}).`,
+  },
+};
+
 for (const preview of document.querySelectorAll('[data-oven-preview]')) {
-  const korean = preview.lang === 'ko';
-  const locale = korean ? 'ko-KR' : 'en-US';
-  const clock = new Intl.DateTimeFormat(locale, {
-    hour: 'numeric',
+  const copy = scheduleLabels[preview.lang] || scheduleLabels.en;
+  const clock = new Intl.DateTimeFormat(copy.locale, {
+    hour: copy.locale === 'pt-BR' ? '2-digit' : 'numeric',
     minute: '2-digit',
-    ...(korean ? { hourCycle: 'h23' } : { hour12: true }),
+    ...(copy.locale === 'en-US' ? { hour12: true } : { hourCycle: 'h23' }),
     timeZone: 'UTC',
   });
   const controls = preview.querySelector('.preview-controls');
@@ -22,7 +42,7 @@ for (const preview of document.querySelectorAll('[data-oven-preview]')) {
     const hours = String(Math.floor(clockMinutes / 60)).padStart(2, '0');
     const mins = String(clockMinutes % 60).padStart(2, '0');
     const time = clock.format(new Date(Date.UTC(2000, 0, 1, 0, clockMinutes)));
-    const dayLabel = day < 0 ? (korean ? '전날 ' : 'Previous day ') : '';
+    const dayLabel = day < 0 ? copy.previous : '';
     return { datetime: `${hours}:${mins}`, label: `${dayLabel}${time}` };
   }
 
@@ -50,11 +70,9 @@ for (const preview of document.querySelectorAll('[data-oven-preview]')) {
     if (overlap > 0) {
       const start = timeOfDay(ready + overlapStart).label;
       const end = timeOfDay(ready + overlapEnd).label;
-      conflict.textContent = korean
-        ? `성형이 ${overlap}분 겹칩니다. ${start}~${end}`
-        : `Shaping overlaps for ${overlap} minutes, ${start}–${end}.`;
+      conflict.textContent = copy.conflict(overlap, start, end);
     } else {
-      conflict.textContent = korean ? '손작업이 겹치지 않습니다.' : 'No hands-on steps overlap.';
+      conflict.textContent = copy.clear;
     }
   }
 
