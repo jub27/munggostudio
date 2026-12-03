@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sillbeam｜窓の日当たり予測と使い方</title>
+<meta name="description" content="窓に直射日光が差す時間帯をiPhoneで推定。東向きと南向きの窓を同じ日付で比べる例と、建物で日当たりが変わる例を紹介します。">
+<link rel="canonical" href="https://apps.munggostudio.com/sillbeam/ja/">
+<link rel="alternate" hreflang="en" href="https://apps.munggostudio.com/sillbeam/">
+<link rel="alternate" hreflang="ja" href="https://apps.munggostudio.com/sillbeam/ja/">
+<link rel="alternate" hreflang="pt-BR" href="https://apps.munggostudio.com/sillbeam/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://apps.munggostudio.com/sillbeam/">
+<style>body{max-width:44rem;margin:8vh auto;padding:0 1.4rem;background:#f7f5eb;color:#1d2d2b;font:1.05rem/1.65 system-ui}h1{font:3rem Georgia,serif}h2{margin-top:2.2rem}a{color:#215c42}footer{margin:3rem 0}.season-example{max-width:33rem;margin:1.2rem auto 1.65rem}.season-example figcaption{margin:.75rem 0 0;font-size:.94rem;line-height:1.5}.season-example.capture{max-width:23rem}.season-example img{display:block;box-sizing:border-box;width:100%;height:auto;border:1px solid #d5ddcd;border-radius:.7rem}
+nav{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+.skyline-example table{width:100%;border-collapse:collapse;font-size:.94rem;line-height:1.45}
+.skyline-example caption{text-align:start;margin-bottom:.45rem}
+.skyline-example th,.skyline-example td{border-bottom:1px solid #b9c6b4;padding:.5rem .35rem;text-align:start;vertical-align:top}
+.skyline-example thead{background:#e8eddf}
+.skyline-example td{font-variant-numeric:tabular-nums}
+.skyline-example td:nth-child(2){white-space:nowrap}
+</style></head><body>
+<nav aria-label="言語"><a href="../" lang="en">English</a><a href="../#ko" lang="ko">한국어</a> <a href="../pt-br/" lang="pt-BR">Português (Brasil)</a></nav>
+<main><h1>Sillbeam</h1><p>窓に日が差す時間帯を調べ、部屋ごとの日当たりを季節別に比べられます。</p>
+<p><a href="https://apps.apple.com/jp/app/apple-store/id6840617105?pt=129637389&amp;ct=app-support&amp;mt=8">App Storeで見る</a> · <a href="#compare-windows">2つの窓を比較</a> · <a href="#skyline-example">建物の影響を見る</a></p>
+<h2>窓を登録する</h2><p>窓の名前を入力し、都市を選ぶか緯度・経度とタイムゾーンを指定します。コンパスを使うときは、iPhoneを水平に持ち、上端を窓の外へ向けます。窓枠などの金属の近くで方角が安定しないときは、真北が記された間取り図を見て手動で設定できます。位置情報の利用は任意です。</p>
+<h2>建物や木の影を加える</h2><p>窓から見て左、正面、右の3点で、建物や木の上端を見上げる角度を入力します。遮るものがない方向は0°です。iPhoneの傾きでも測れます。</p>
+<h2>予測の見方</h2><p>金色は直射日光が窓に当たる時間帯、灰色はそのほかの日中の時間帯です。時刻は窓の所在地の現地時間です。「12か月の日当たりを比較」では各月15日の値を比べられます。予測は垂直な窓と快晴の空を前提としています。雲、ひさし、ガラス、部屋の奥行きによって室内の明るさは変わります。</p>
+
+<section class="skyline-example" id="compare-windows" aria-labelledby="compare-windows-title">
+  <h2 id="compare-windows-title">植物を置くなら東向きと南向きのどちら？</h2>
+  <p>2026年12月15日のソウルで、遮るものがない垂直な窓を2つ比べます。快晴の場合、東向きの窓には午前中に直射日光が差し、南向きの窓では4時間48分長くなります。</p>
+  <table>
+    <caption>iPhone版Sillbeam 1.0.2の推定値（ソウルの現地時刻）</caption>
+    <thead><tr><th scope="col">窓の向き</th><th scope="col">直射日光の時間帯</th><th scope="col">合計</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">東向き（90°）</th><td><time datetime="07:39">07:39</time>–<time datetime="12:27">12:27</time></td><td>4時間48分</td></tr>
+      <tr><th scope="row">南向き（180°）</th><td><time datetime="07:39">07:39</time>–<time datetime="17:15">17:15</time></td><td>9時間36分</td></tr>
+    </tbody>
+  </table>
+  <p>窓を2つ保存し、メイン画面の「12か月の日当たりを比較」の下にある<strong>窓を比較</strong>を選びます。日付を選ぶと、各窓の現地時刻と直射日光の合計時間の差を確認できます。</p>
+  <p><a href="https://apps.apple.com/jp/app/sillbeam-window-sun-planner/id6840617105?pt=129637389&amp;ct=sillbeam-window-compare&amp;mt=8">App StoreでiPhone版 Sillbeamを見る</a></p>
+</section>
+
+<section class="skyline-example" id="skyline-example" aria-labelledby="skyline-example-title">
+  <h2 id="skyline-example-title">同じ窓で建物の影響を比べる</h2>
+  <p>2026年12月15日の東京で、真南（180°）を向く垂直な窓を想定します。天気は快晴とし、左と右は0°のまま、正面の建物の上端を見上げる角度だけを25°に設定します。</p>
+  <table>
+    <caption>iPhone版Sillbeam 1.0.2の推定値（日本時間）</caption>
+    <thead><tr><th scope="col">窓の前の条件</th><th scope="col">直射日光の時間帯</th><th scope="col">合計</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">遮るものなし</th><td><time datetime="06:43">06:43</time>–<time datetime="16:29">16:29</time></td><td>9時間46分</td></tr>
+      <tr><th scope="row">正面だけ25°</th><td><time datetime="07:50">07:50</time>–<time datetime="15:22">15:22</time></td><td>7時間32分</td></tr>
+    </tbody>
+  </table>
+  <p>この例では、直射日光が差す時間が2時間14分短くなります。</p>
+</section>
+
+<h2>季節ごとの直射日光を比べる</h2>
+<p>東京の南向き（180°）の垂直な窓を例に、遮るものがなく快晴と仮定して、2026年の直射日光の時間を予測しました。</p>
+<figure class="season-example capture">
+  <img src="seasonal-tokyo.png" alt="東京の南向きの窓について、Sillbeamが予測した季節ごとの直射日光。6月と12月の予測値はキャプションに記載しています。" width="1206" height="2622" loading="lazy" decoding="async">
+  <figcaption>6月15日は7時間5分、12月15日は9時間46分です。この窓では、12月15日の直射日光は6月15日より2時間41分長いと予測されます。このグラフにはSillbeam 1.0.1で更新した地平線の計算が使われています。<a href="seasonal-tokyo.png">スクリーンショットを原寸で見る</a></figcaption>
+</figure>
+<p><a href="https://apps.apple.com/jp/app/sillbeam-window-sun-planner/id6840617105?pt=129637389&amp;ct=app-support&amp;mt=8&amp;ppid=7aeb000c-73f5-4777-b3a9-c1062115d407">App Storeで12か月の比較画面を見る</a></p>
+<section id="android-help-ja" lang="ja" aria-labelledby="android-help-ja-title">
+  <h2 id="android-help-ja-title">Androidで窓を登録する</h2>
+  <p>窓の編集画面で<strong>都市</strong>または<strong>座標</strong>を選びます。端末の位置を使う場合は、その画面で<strong>現在地を使う</strong>をタップします。Androidから確認が表示されたら、おおよその位置情報または正確な位置情報を許可できます。座標とタイムゾーンを確認して、<strong>保存</strong>をタップします。</p>
+  <p>実際に測る場所を選び、端末を水平に持って上端を窓の外へ向けます。<strong>コンパスで測る</strong>をタップすると、真北を基準にした方角が表示されます。方角と左・正面・右の角度は手動で設定できます。モーションセンサーがある端末では、<strong>遮るものの高さを角度で測る</strong>こともできます。窓を消すには、<strong>窓を編集</strong>で<strong>削除</strong>をタップします。<a href="privacy.html#android-ja">Androidのプライバシーについて</a></p>
+  <h3 id="android-compare-ja">Androidで2つの窓の日当たりを比べる</h3>
+  <p>窓を2つ保存し、<strong>窓を比較</strong>を開いて日付を選びます。直射日光が当たる時間帯は、それぞれの窓の現地時間で表示されます。</p>
+  <details><summary>サンパウロの比較画面を見る</summary>
+    <figure class="season-example capture"><img src="../android-window-comparison-ja.png" width="1080" height="1920" loading="lazy" alt="サンパウロの2つの窓を6月15日の日当たりで比べたAndroidの画面"><figcaption>6月15日が快晴の場合、北向きのリビングには10時間42分、東向きの寝室には5時間21分、直射日光が当たる見込みです。寝室に日が差すのは12時7分までです。</figcaption></figure>
+  </details>
+</section>
+<h2>窓の管理とお問い合わせ</h2><p>「窓の一覧」で登録した窓を比較できます。iPhoneでは、削除するときに項目をスワイプします。結果を共有するときは、共有ボタンを押して送信先を選んでください。</p>
+<p>不具合やご質問は、iOSまたはAndroidのバージョンと操作手順を添えて<a href="mailto:contact@munggostudio.com?subject=Sillbeam%20Support">サポート窓口 (contact@munggostudio.com)</a>までお送りください。</p></main>
+<footer><a href="privacy.html">プライバシーポリシー</a></footer>
+</body></html>

@@ -1,0 +1,43 @@
+.clearance-tool:not(:empty) {
+  margin-block: 1.5rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: #fffdf6;
+  border: 1px solid #bac6b6;
+  border-radius: .6rem;
+  scroll-margin-block-start: 1rem;
+}
+.clearance-tool:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+.clearance-tool :is(h2, h3) { margin: 0; font-size: 1.35rem; line-height: 1.3; }
+.clearance-tool p { margin-block: .5rem 1rem; }
+.clearance-tool label { font-size: 1rem; font-weight: 600; }
+.clearance-tool .clearance-unit { display: inline-flex; gap: .65rem; align-items: center; }
+.clearance-tool select, .clearance-tool input {
+  box-sizing: border-box;
+  min-height: 44px;
+  background: #fff;
+  border: 1px solid #768c80;
+  border-radius: .3rem;
+  color: #1d332e;
+  font: inherit;
+  font-weight: 400;
+}
+.clearance-tool select { padding: .3rem .5rem; }
+.clearance-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: .85rem;
+  margin-block: 1rem;
+}
+.clearance-fields label { display: grid; grid-template-rows: 1fr auto; align-items: end; gap: .3rem; }
+.clearance-measure { display: flex; gap: .4rem; align-items: center; font-weight: 400; }
+.clearance-measure input { width: 100%; min-width: 0; padding: .45rem; }
+.clearance-measure input[aria-invalid="true"] { border-color: #934e27; }
+.clearance-tool output {
+  display: block;
+  margin-bottom: .75rem;
+  background: #e9eee2;
+  border-inline-start: .22rem solid #466753;
+  padding: .65rem .8rem;
+  font-weight: 600;
+}
+.clearance-tool :focus-visible { outline: 3px solid #23665a; outline-offset: 2px; }

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sillbeam | Window sunlight planner and support</title>
+<meta name="description" content="Estimate when direct sunlight reaches a window. See how east- and south-facing windows compare on the same day and how a nearby building changes the result.">
+<link rel="canonical" href="https://apps.munggostudio.com/sillbeam/">
+<link rel="alternate" hreflang="en" href="https://apps.munggostudio.com/sillbeam/">
+<link rel="alternate" hreflang="ja" href="https://apps.munggostudio.com/sillbeam/ja/">
+<link rel="alternate" hreflang="pt-BR" href="https://apps.munggostudio.com/sillbeam/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://apps.munggostudio.com/sillbeam/">
+<style>body{max-width:44rem;margin:8vh auto;padding:0 1.4rem;background:#f7f5eb;color:#1d2d2b;font:1.05rem/1.65 system-ui}h1{font:3rem Georgia,serif}h2{margin-top:2.2rem}a{color:#215c42}footer{margin:3rem 0}.season-example{max-width:33rem;margin:1.2rem auto 1.65rem}.season-example figcaption{margin:.75rem 0 0;font-size:.94rem;line-height:1.5}.season-example.capture{max-width:23rem}.season-example img{display:block;box-sizing:border-box;width:100%;height:auto;border:1px solid #d5ddcd;border-radius:.7rem}
+nav{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+.skyline-example table{width:100%;border-collapse:collapse;font-size:.94rem;line-height:1.45}
+.skyline-example caption{text-align:start;margin-bottom:.45rem}
+.skyline-example th,.skyline-example td{border-bottom:1px solid #b9c6b4;padding:.5rem .35rem;text-align:start;vertical-align:top}
+.skyline-example thead{background:#e8eddf}
+.skyline-example td{font-variant-numeric:tabular-nums}
+.skyline-example td{white-space:nowrap}
+[lang="ko"] .skyline-example{word-break:keep-all}
+</style></head><body>
+<nav aria-label="Language"><a href="#ko" lang="ko">한국어</a><a href="ja/" lang="ja">日本語</a> <a href="pt-br/" lang="pt-BR">Português (Brasil)</a></nav>
+<main><h1>Sillbeam</h1><p>Find the hours of direct sunlight at your window and compare them across the year.</p>
+<p><a href="https://apps.apple.com/app/apple-store/id6840617105?pt=129637389&amp;ct=app-support&amp;mt=8">View on the App Store</a> · <a href="#compare-windows">Compare two windows</a> · <a href="#skyline-example">See a skyline example</a></p>
+<h2>Set up a window</h2><p>Name the room, pick a nearby city or enter its coordinates and time zone. Face outside, hold the phone flat, and point the top edge out through the glass. Read the true bearing from the compass, or set the direction yourself.</p>
+<h2>Read your results</h2><p>Gold shows when the sun faces your window above the skyline. Gray shows other daylight. The seasonal view compares the 15th day of each month. All times use the window’s local time zone. The estimate assumes clear skies and a vertical window. Curtains, overhangs, nearby trees and the weather can change the light you see.</p>
+
+<section class="skyline-example" id="compare-windows" aria-labelledby="compare-windows-title">
+  <h2 id="compare-windows-title">East or south for your plant shelf?</h2>
+  <p>On December 15, 2026, two unobstructed vertical windows in Seoul get different amounts of direct sun under clear skies. The east-facing window gets morning sun. The south-facing window gets 4 h 48 min more direct sun on that date.</p>
+  <table>
+    <caption>Sillbeam 1.0.2 for iPhone · Seoul local time</caption>
+    <thead><tr><th scope="col">Window</th><th scope="col">Direct sun</th><th scope="col">Total</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">East (90°)</th><td><time datetime="07:39">07:39</time>–<time datetime="12:27">12:27</time></td><td>4 h 48 min</td></tr>
+      <tr><th scope="row">South (180°)</th><td><time datetime="07:39">07:39</time>–<time datetime="17:15">17:15</time></td><td>9 h 36 min</td></tr>
+    </tbody>
+  </table>
+  <p>Save two windows in Sillbeam, then tap <strong>Compare windows</strong> on the main screen below the seasonal comparison. Pick a date to see both windows and the difference. Times are local to each window.</p>
+  <p><a href="https://apps.apple.com/us/app/sillbeam-window-sun-planner/id6840617105?pt=129637389&amp;ct=sillbeam-window-compare&amp;mt=8">View Sillbeam for iPhone on the App Store</a></p>
+</section>
+
+<section class="skyline-example" id="skyline-example" aria-labelledby="skyline-example-title">
+  <h2 id="skyline-example-title">How a building changes direct sunlight</h2>
+  <p>Compare the same vertical window facing due south (180°) in Seoul on December 15, 2026, under clear skies. Set the center skyline angle to 25° for a building straight ahead. Keep the left and right angles at 0°.</p>
+  <table>
+    <caption>Sillbeam 1.0.2 for iPhone · Seoul local time</caption>
+    <thead><tr><th scope="col">View from the window</th><th scope="col">Direct sun</th><th scope="col">Total</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Clear view</th><td><time datetime="07:39">07:39</time>–<time datetime="17:15">17:15</time></td><td>9 h 36 min</td></tr>
+      <tr><th scope="row">25° straight ahead</th><td><time datetime="08:53">08:53</time>–<time datetime="16:01">16:01</time></td><td>7 h 8 min</td></tr>
+    </tbody>
+  </table>
+  <p>The window gets an estimated 2 h 28 min less direct sun in this example.</p>
+</section>
+
+<h2>Compare direct sun across seasons</h2>
+<p>This 2026 Seoul example uses a vertical window facing due south (180°) with no obstructions and assumes clear skies.</p>
+<figure class="season-example capture">
+  <img src="seasonal-seoul.png" alt="Sillbeam’s seasonal direct-sun chart for a south-facing window in Seoul. The June and December estimates are listed in the caption." width="1206" height="2622" loading="lazy" decoding="async">
+  <figcaption>Estimated direct sun is 7 h 27 min on June 15 and 9 h 36 min on December 15. Sillbeam estimates 2 h 9 min more direct sun on December 15 than on June 15 for this window. This chart uses the updated horizon calculation in Sillbeam 1.0.1. <a href="seasonal-seoul.png">Open the full-size screenshot</a>.</figcaption>
+</figure>
+<p><a href="https://apps.apple.com/us/app/sillbeam-window-sun-planner/id6840617105?pt=129637389&amp;ct=app-support&amp;mt=8&amp;ppid=7aeb000c-73f5-4777-b3a9-c1062115d407">See the 12-month comparison on the App Store</a></p>
+<h2>Manage windows</h2><p>The library compares saved windows. On iPhone, swipe a window to delete it. Sharing sends a text summary only when you choose a destination.</p>
+<section id="android-help-en" lang="en" aria-labelledby="android-help-en-title">
+  <h2 id="android-help-en-title">Set up a window on Android</h2>
+  <p>Choose <strong>City</strong> or <strong>Coordinates</strong> in the window editor. To fill in coordinates from your phone, tap <strong>Use current location</strong> while the editor is open. If Android asks, you can allow approximate or precise location. Check the coordinates and time zone, then tap <strong>Save</strong>.</p>
+  <p>With your actual measuring location selected, hold the phone flat with its top pointing out the window and tap <strong>Read compass</strong> for a bearing corrected to true north. You can enter the direction and the left, center and right skyline angles manually, or use <strong>Measure a skyline angle</strong> on a phone with motion sensors. To remove a saved window, open <strong>Edit window</strong> and tap <strong>Delete</strong>. <a href="privacy.html#android-en">Android privacy details</a>.</p>
+  <h3 id="android-compare-en">Compare two saved windows on Android</h3>
+  <p>Save both windows, open <strong>Compare windows</strong> and choose a date. The total and the time intervals use each window’s local time.</p>
+  <details><summary>See the São Paulo example</summary>
+    <figure class="season-example capture"><img src="android-window-comparison-en.png" width="1080" height="1920" loading="lazy" alt="Android comparison of two windows in São Paulo on June 15"><figcaption>For June 15, the clear-sky estimate gives the north-facing living room 10 h 42 min and the east-facing bedroom 5 h 21 min. The bedroom gets direct sun until 12:07 p.m.</figcaption></figure>
+  </details>
+</section>
+<h2>Support</h2><p>For help, send your iOS or Android version and a description of the issue to <a href="mailto:contact@munggostudio.com?subject=Sillbeam%20Support">Sillbeam support (contact@munggostudio.com)</a>.</p>
+<section id="ko" lang="ko" aria-labelledby="ko-title"><h2 id="ko-title">한국어 도움말</h2><p><a href="https://apps.apple.com/kr/app/apple-store/id6840617105?pt=129637389&amp;ct=app-support&amp;mt=8">App Store에서 보기</a> · <a href="#compare-windows-ko">창문 두 곳 비교</a> · <a href="#skyline-example-ko">가림 예시 보기</a></p><p>창문 이름과 위치를 입력한 뒤 밖을 향해 휴대폰 상단을 가리키거나 방향을 직접 선택하세요. 금색은 창에 직사광이 드는 예상 시간입니다. 좌우와 정면의 가림 각도를 설정할 수 있습니다. iPhone에서는 창문 목록에서 좌우로 밀어 삭제하고, 12개월 비교에서 매월 15일의 일조 시간을 확인하세요.</p>
+<section class="skyline-example" id="compare-windows-ko" aria-labelledby="compare-windows-ko-title">
+  <h3 id="compare-windows-ko-title">화분을 둘 곳은 동향과 남향 중 어디가 좋을까요?</h3>
+  <p>2026년 12월 15일 서울의 맑은 날을 가정했습니다. 두 창은 수직이고 창밖을 가리는 물체는 없습니다. 이 날 동향 창문에는 오전에 직사광이 들고, 남향 창문에는 4시간 48분 더 오래 듭니다.</p>
+  <table>
+    <caption>iPhone용 Sillbeam 1.0.2 예측 · 한국 시간</caption>
+    <thead><tr><th scope="col">창 방향</th><th scope="col">직사광 시간대</th><th scope="col">합계</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">동향 (90°)</th><td><time datetime="07:39">07:39</time>–<time datetime="12:27">12:27</time></td><td>4시간 48분</td></tr>
+      <tr><th scope="row">남향 (180°)</th><td><time datetime="07:39">07:39</time>–<time datetime="17:15">17:15</time></td><td>9시간 36분</td></tr>
+    </tbody>
+  </table>
+  <p>창문 두 곳을 저장한 뒤 메인 화면에서 12개월 비교 아래의 <strong>창문 비교</strong>를 누르세요. 날짜를 고르면 각 창의 현지 시각과 직사광 시간의 차이를 확인할 수 있습니다.</p>
+  <p><a href="https://apps.apple.com/kr/app/sillbeam-window-sun-planner/id6840617105?pt=129637389&amp;ct=sillbeam-window-compare&amp;mt=8">App Store에서 iPhone용 Sillbeam 보기</a></p>
+</section>
+<p><a href="https://apps.apple.com/kr/app/sillbeam-window-sun-planner/id6840617105?pt=129637389&amp;ct=app-support&amp;mt=8&amp;ppid=7aeb000c-73f5-4777-b3a9-c1062115d407">App Store에서 12개월 비교 화면 보기</a></p>
+<section class="skyline-example" id="skyline-example-ko" aria-labelledby="skyline-example-ko-title">
+  <h3 id="skyline-example-ko-title">정면에 건물이 있으면 햇빛이 얼마나 줄어들까요?</h3>
+  <p>2026년 12월 15일, 서울의 정남향(180°) 수직 창문에 맑은 날 직사광이 드는 시간을 계산했습니다. 정면 건물의 상단을 올려다보는 각도만 25°로 설정하고, 왼쪽과 오른쪽은 0°로 유지했습니다.</p>
+  <table>
+    <caption>iPhone용 Sillbeam 1.0.2 예측 · 한국 시간</caption>
+    <thead><tr><th scope="col">창밖 가림 조건</th><th scope="col">직사광 시간대</th><th scope="col">합계</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">가림 없음</th><td><time datetime="07:39">07:39</time>–<time datetime="17:15">17:15</time></td><td>9시간 36분</td></tr>
+      <tr><th scope="row">정면만 25° 가림</th><td><time datetime="08:53">08:53</time>–<time datetime="16:01">16:01</time></td><td>7시간 8분</td></tr>
+    </tbody>
+  </table>
+  <p>이 조건에서는 창문에 직사광이 드는 시간이 2시간 28분 줄어들 것으로 예측됩니다.</p>
+</section>
+<p>문의는 위 이메일로 보내 주세요.</p></section>
+<section id="android-help-ko" lang="ko" aria-labelledby="android-help-ko-title">
+  <h2 id="android-help-ko-title">Android에서 창문 설정하기</h2>
+  <p>창문 편집 화면에서 <strong>도시</strong> 또는 <strong>좌표</strong>를 선택하세요. 휴대폰의 위치를 쓰려면 편집 화면에서 <strong>현재 위치 사용</strong>을 누르세요. Android에서 권한을 요청하면 대략적인 위치나 정확한 위치를 허용할 수 있습니다. 좌표와 시간대를 확인한 뒤 <strong>저장</strong>을 누르세요.</p>
+  <p>실제로 측정하는 장소를 선택하고 휴대폰을 평평하게 들어 상단을 창밖으로 향하게 하세요. <strong>나침반 읽기</strong>를 누르면 진북을 기준으로 방향이 표시됩니다. 방향과 왼쪽, 정면, 오른쪽의 가림 각도는 직접 입력할 수 있습니다. 동작 센서가 있는 휴대폰에서는 <strong>가림 각도 측정</strong>을 사용할 수 있습니다. 저장한 창문을 지우려면 <strong>창문 수정</strong>에서 <strong>삭제</strong>를 누르세요. <a href="privacy.html#android-ko">Android 개인정보 안내</a>.</p>
+  <h3 id="android-compare-ko">Android에서 두 창문의 일조 시간 비교하기</h3>
+  <p>두 창문을 저장한 다음 <strong>창문 비교</strong>를 열고 날짜를 선택하세요. 각 창문에 직사광이 드는 시간대는 그 창문의 현지 시각으로 표시됩니다.</p>
+  <details><summary>상파울루 비교 화면 보기</summary>
+    <figure class="season-example capture"><img src="android-window-comparison-ko.png" width="1080" height="1920" loading="lazy" alt="Android에서 상파울루의 두 창문을 6월 15일 기준으로 비교한 화면"><figcaption>6월 15일 맑은 날을 기준으로 북향 거실에는 10시간 42분, 동향 침실에는 5시간 21분 동안 직사광이 들 것으로 예상됩니다. 침실은 오후 12시 7분까지 해가 듭니다.</figcaption></figure>
+  </details>
+</section></main><footer><a href="privacy.html">Privacy · 개인정보 처리방침</a></footer></body></html>

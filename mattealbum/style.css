@@ -1,0 +1,24 @@
+:root {
+  color-scheme: light dark;
+  --paper: #f8f4ec;
+  --ink: #27241f;
+  --accent: #684121;
+  --line: #d9cbb9;
+  font: 17px/1.6 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #231e18; --ink: #f1e8db; --accent: #efbe8d; --line: #594b3b; }
+}
+body { margin: 0; background: var(--paper); color: var(--ink); }
+main { max-width: 42rem; margin: 0 auto; padding: clamp(2rem, 8vw, 4rem) 1.25rem; }
+h1, h2 { font-family: Georgia, serif; line-height: 1.2; }
+h1 { margin: 0 0 .65rem; font-size: clamp(2rem, 7vw, 3.25rem); }
+h2 { margin: 1.7rem 0 .55rem; }
+p { margin: .55rem 0 .9rem; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+a { color: var(--accent); text-underline-offset: .15em; }
+ol { padding-inline-start: 1.4rem; }
+li + li { margin-top: .5rem; }
+section { scroll-margin-top: 1rem; }
+section + section { margin-top: 2.15rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+.references { font-size: .94rem; }

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarScreen 카플레이 위젯과 연결음</title>
+<meta name="description" content="아이폰을 차에 연결하면 원하는 소리를 재생하고, 카플레이 화면에 시계와 날짜, 디데이 위젯을 띄워 보세요.">
+<link rel="canonical" href="https://apps.munggostudio.com/carscreen/ko/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CarScreen 카플레이 위젯과 연결음">
+<meta property="og:description" content="아이폰을 차에 연결하면 원하는 소리를 재생하고, 카플레이 화면에 시계와 날짜, 디데이 위젯을 띄워 보세요.">
+<meta property="og:url" content="https://apps.munggostudio.com/carscreen/ko/">
+<meta name="apple-itunes-app" content="app-id=6834423420">
+<link rel="alternate" hreflang="en" href="https://apps.munggostudio.com/carscreen/">
+<link rel="alternate" hreflang="ko" href="https://apps.munggostudio.com/carscreen/ko/">
+<link rel="alternate" hreflang="pt-BR" href="https://apps.munggostudio.com/carscreen/pt-br/">
+<link rel="alternate" hreflang="ar-SA" href="https://apps.munggostudio.com/carscreen/ar-sa/">
+<link rel="alternate" hreflang="x-default" href="https://apps.munggostudio.com/carscreen/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "CarScreen 카플레이 위젯과 연결음", "operatingSystem": "iOS 17 or later; CarPlay widgets need iOS 26 or later", "applicationCategory": "UtilitiesApplication", "description": "아이폰을 차에 연결하면 원하는 소리를 재생하고, 카플레이 화면에 시계와 날짜, 디데이 위젯을 띄워 보세요.", "inLanguage": "ko", "url": "https://apps.munggostudio.com/carscreen/ko/", "installUrl": "https://apps.apple.com/kr/app/id6834423420", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ko", "mainEntity": [{"@type": "Question", "name": "카플레이 화면에 위젯을 어떻게 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "카플레이는 iOS 26부터 위젯을 보여 줘요. CarScreen을 설치한 뒤 아이폰의 설정 > 일반 > CarPlay에서 차를 고르고 위젯을 눌러 CarScreen 위젯을 추가하세요. 같은 위젯을 홈 화면과 스탠바이에서도 쓸 수 있어요."}}, {"@type": "Question", "name": "카플레이에 연결될 때 소리가 나게 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. CarScreen에서 연결음과 종료음을 고르세요(기본 소리, 가져온 파일, 직접 녹음한 목소리, Pro의 음성 인사). 그다음 카플레이가 연결될 때 CarScreen의 \"연결음 재생\"을 실행하는 단축어 자동화를 만들면 돼요. 앱이 iOS 버전에 맞는 순서를 보여 줘요."}}, {"@type": "Question", "name": "차에서 디데이를 볼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "무료 CarPlay 디데이 위젯에서 새해나 직접 정한 날짜까지 남은 날을 볼 수 있어요. CarScreen Pro에서는 직접 정한 날짜를 매년 반복하거나 크리스마스, 설날, 라마단, 부활절 같은 기념일을 고를 수 있어요. 잠금 화면의 디데이 위젯도 Pro에 포함돼요."}}, {"@type": "Question", "name": "CarScreen은 무료인가요?", "acceptedAnswer": {"@type": "Answer", "text": "무료로 받아 위젯 4종, 테마 2종, 소리 2종을 쓸 수 있어요. CarScreen Pro를 연간 구독하거나 한 번 구매하면 모든 위젯, 테마, 소리, 내 사진과 목소리, 음성 인사, 잠금 화면 위젯을 쓸 수 있어요. 대상 Apple 계정에는 연간 구독 1주 무료 체험이 제공될 수 있어요."}}, {"@type": "Question", "name": "어떤 iOS가 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "앱은 iOS 17 이상에서 돌아가요. 카플레이는 iOS 26부터 위젯을 보여 줘요."}}, {"@type": "Question", "name": "CarScreen이 개인정보를 모으나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 계정 가입, 광고, 추적이 없고, 사진, 소리 파일, 녹음은 아이폰에만 남아요."}}]}</script>
+<style>
+:root { color-scheme: light dark; --text: #1d1d1f; --soft: #6e6e73; --line: #d2d2d7; --link: #0066cc; --back: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  :root { --text: #f5f5f7; --soft: #a1a1a6; --line: #424245; --link: #2997ff; --back: #000000; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--back); color: var(--text);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Apple SD Gothic Neo", sans-serif;
+  -webkit-text-size-adjust: 100%; }
+main, nav, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
+nav { padding-top: 1.5rem; font-size: 0.9rem; color: var(--soft); }
+footer { padding-top: 2rem; padding-bottom: 3rem; font-size: 0.85rem; color: var(--soft); }
+footer p { margin: 0.4rem 0; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 2rem 0 1rem; }
+h2 { font-size: 1.3rem; line-height: 1.3; margin: 2.2rem 0 0.6rem; }
+h3 { font-size: 1.05rem; line-height: 1.4; margin: 1.6rem 0 0.3rem; }
+p { margin: 0.6rem 0; overflow-wrap: anywhere; }
+:lang(ko) { word-break: keep-all; }
+ul { margin: 0.6rem 0; padding-inline-start: 1.3rem; }
+li { margin: 0.35rem 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 3rem 0 0; }
+.store-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0.35rem 0.85rem; border: 1px solid currentColor; border-radius: 0.45rem; }
+</style>
+</head>
+<body>
+<nav><a href="https://apps.munggostudio.com/carscreen/" lang="en">English</a> · <a href="https://apps.munggostudio.com/carscreen/ko/" lang="ko" aria-current="page">한국어</a> · <a href="https://apps.munggostudio.com/carscreen/pt-br/" lang="pt-BR">Português (Brasil)</a> · <a href="https://apps.munggostudio.com/carscreen/ar-sa/" lang="ar-SA" dir="rtl">العربية</a></nav>
+<main>
+<section id="ko" lang="ko">
+<h1>CarScreen</h1>
+<p>차 화면에 띄우는 위젯과, 차에 연결될 때 나는 소리를 제공하는 iPhone 앱입니다.</p>
+<p><a class="store-cta" href="https://apps.apple.com/kr/app/apple-store/id6834423420?pt=129637389&amp;ct=website&amp;mt=8"><strong>App Store에서 CarScreen 받기</strong></a></p>
+<ul><li>카플레이 위젯 페이지에 디지털·아날로그 시계, 날짜, 디데이, 세계 시계, 사진, 문구, 달 모양을 띄워요.</li><li>테마 21종. 하나를 고르면 모든 위젯이 함께 바뀌어요.</li><li>아이폰이 차에 연결될 때와 끊길 때 원하는 소리가 나요. 단축어 자동화를 쓰고, 앱이 iOS 버전에 맞는 순서를 보여 줘요.</li><li>Pro에서는 차에 타면 시각, 날짜, 디데이를 음성으로 알려 줘요.</li><li>Pro에서는 디데이와 오늘 밤의 달을 잠금 화면에도 놓을 수 있어요.</li><li>위젯 4종, 테마 2종, 소리 2종을 무료로 쓸 수 있어요. CarScreen Pro는 연간 구독 또는 한 번 구매로 이용할 수 있어요. 대상 Apple 계정에는 연간 구독 1주 무료 체험이 제공될 수 있어요.</li><li>계정 가입, 광고, 추적이 없어요. 카플레이 위젯은 iOS 26 이상이 필요해요.</li></ul>
+<h2>자주 묻는 질문</h2>
+<h3>카플레이 화면에 위젯을 어떻게 넣나요?</h3>
+<p>카플레이는 iOS 26부터 위젯을 보여 줘요. CarScreen을 설치한 뒤 아이폰의 설정 &gt; 일반 &gt; CarPlay에서 차를 고르고 위젯을 눌러 CarScreen 위젯을 추가하세요. 같은 위젯을 홈 화면과 스탠바이에서도 쓸 수 있어요.</p>
+<h3>카플레이에 연결될 때 소리가 나게 할 수 있나요?</h3>
+<p>네. CarScreen에서 연결음과 종료음을 고르세요(기본 소리, 가져온 파일, 직접 녹음한 목소리, Pro의 음성 인사). 그다음 카플레이가 연결될 때 CarScreen의 &quot;연결음 재생&quot;을 실행하는 단축어 자동화를 만들면 돼요. 앱이 iOS 버전에 맞는 순서를 보여 줘요.</p>
+<h3>차에서 디데이를 볼 수 있나요?</h3>
+<p>무료 CarPlay 디데이 위젯에서 새해나 직접 정한 날짜까지 남은 날을 볼 수 있어요. CarScreen Pro에서는 직접 정한 날짜를 매년 반복하거나 크리스마스, 설날, 라마단, 부활절 같은 기념일을 고를 수 있어요. 잠금 화면의 디데이 위젯도 Pro에 포함돼요.</p>
+<h3>CarScreen은 무료인가요?</h3>
+<p>무료로 받아 위젯 4종, 테마 2종, 소리 2종을 쓸 수 있어요. CarScreen Pro를 연간 구독하거나 한 번 구매하면 모든 위젯, 테마, 소리, 내 사진과 목소리, 음성 인사, 잠금 화면 위젯을 쓸 수 있어요. 대상 Apple 계정에는 연간 구독 1주 무료 체험이 제공될 수 있어요.</p>
+<h3>어떤 iOS가 필요한가요?</h3>
+<p>앱은 iOS 17 이상에서 돌아가요. 카플레이는 iOS 26부터 위젯을 보여 줘요.</p>
+<h3>CarScreen이 개인정보를 모으나요?</h3>
+<p>아니요. 계정 가입, 광고, 추적이 없고, 사진, 소리 파일, 녹음은 아이폰에만 남아요.</p>
+<ul><li><a href="https://apps.munggostudio.com/carscreen/support/#ko">지원</a></li><li><a href="https://apps.munggostudio.com/carscreen/privacy/#ko">개인정보 처리방침</a></li></ul>
+</section>
+</main>
+<footer>
+<p><a href="../">CarScreen</a> · <a href="../support/#ko">지원</a> · <a href="../privacy/#ko">개인정보 처리방침</a></p>
+<p>CarPlay와 iPhone은 Apple Inc.의 상표입니다.</p>
+</footer>
+</body>
+</html>

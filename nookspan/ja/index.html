@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nookspan | 家具の配置と通路幅を比べる</title>
+  <meta name="description" content="ソファや棚を買う前に、置きたい場所と家具の幅・奥行きを比べましょう。Nookspanで元の向きと90°回転を比較し、通路の余裕とはみ出す寸法を確認できます。">
+  <link rel="canonical" href="https://apps.munggostudio.com/nookspan/ja/">
+  <link rel="alternate" hreflang="ja" href="https://apps.munggostudio.com/nookspan/ja/">
+  <link rel="alternate" hreflang="en" href="https://apps.munggostudio.com/nookspan/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://apps.munggostudio.com/nookspan/zh-hans/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://apps.munggostudio.com/nookspan/zh-hant/">
+  <link rel="alternate" hreflang="x-default" href="https://apps.munggostudio.com/nookspan/">
+  <link rel="stylesheet" href="../clearance.css">
+  <script src="../clearance-copy.js" defer></script>
+  <script src="../clearance.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto;
+      max-width: 42rem;
+      padding: clamp(1.5rem, 5vw, 4rem) 1.25rem;
+      color: #1d332e;
+      background: #f7f4eb;
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+    h1, h2 { line-height: 1.35; }
+    h1 { font-size: clamp(1.55rem, 5.5vw, 2.15rem); }
+    h2 { margin-block-start: 2em; }
+    a { color: #19594a; }
+    .store {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: .55rem 1rem;
+      color: #fff;
+      background: #235549;
+      border-radius: .5rem;
+      text-decoration: none;
+    }
+    .store:hover { text-decoration: underline; }
+    table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+    caption { text-align: start; margin-bottom: .5rem; }
+    th, td { padding: .55rem .35rem; border-bottom: 1px solid #c8d3c7; text-align: start; vertical-align: top; }
+    thead { background: #e9ece0; }
+    figure { max-width: 22rem; margin: 1.5rem auto; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid #c8d3c7; border-radius: .6rem; }
+    figcaption { font-size: .9rem; margin-top: .5rem; }
+    footer { margin-top: 2.5rem; border-top: 1px solid #c8d3c7; padding-top: 1rem; }
+    footer a { display: inline-flex; align-items: center; min-height: 44px; margin-inline-end: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Nookspanで家具の配置と通路幅を比べる</h1>
+    <p>ソファや棚を買う前に、置きたい場所と家具の幅・奥行きを入力します。元の向きと90°回転を比べて、家具が収まるか、手前にどれだけ通路が残るかを確認できます。</p>
+    <p><a class="store" href="https://apps.apple.com/jp/app/apple-store/id6840604644?pt=129637389&amp;ct=app-support&amp;mt=8">App StoreでNookspanを見る</a></p>
+    <div class="clearance-tool" id="clearance-ja" data-locale="ja"></div>
+
+    <section aria-labelledby="sofa-example">
+      <h2 id="sofa-example">ソファの配置例</h2>
+      <table>
+        <caption>幅210 cm、奥行き150 cmのスペースで、手前に60 cmの通路を確保したい場合</caption>
+        <thead>
+          <tr><th scope="col">向き</th><th scope="col">幅×奥行き</th><th scope="col">結果</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">元の向き</th><td>186 × 104 cm</td><td>ソファは収まります。手前に46 cm残り、目標の通路幅まで14 cm足りません。</td></tr>
+          <tr><th scope="row">90°回転</th><td>104 × 186 cm</td><td>奥行きが36 cm超過し、スペースに収まりません。</td></tr>
+        </tbody>
+      </table>
+      <figure>
+        <a href="../example-cove.png"><img src="../example-cove.png" width="1140" height="1869" loading="lazy" decoding="async" alt="Nookspanの配置図。元の向きで置いたソファの手前に46 cmの空きがあります。"></a>
+        <figcaption>アプリで出力した元の向きの配置図です。画像内の表示は英語です。</figcaption>
+      </figure>
+      <p><a href="https://apps.apple.com/jp/app/nookspan-furniture-fit/id6840604644?pt=129637389&amp;ct=nookspan-sofa-support&amp;mt=8&amp;ppid=7ad083bf-30b2-4edd-acf5-d05fe852cd8d">App Storeでソファの配置と通路幅の比較を見る</a></p>
+    </section>
+
+    <section aria-labelledby="steps">
+      <h2 id="steps">手持ちの家具で試す</h2>
+      <ol>
+        <li><strong>スペース → 新しいスペース</strong>で、使える幅と奥行き、確保したい<strong>手前の通路</strong>の幅を入力します。</li>
+        <li><strong>家具 → 追加</strong>で家具の外寸を入力し、<strong>すべての配置を比較</strong>を開きます。</li>
+        <li><strong>元の向き</strong>と<strong>90°回転</strong>を見比べます。選んだ向きは<strong>比較結果を共有</strong>で画像にできます。</li>
+      </ol>
+      <p>iPhone版1.0で「スペースに収まりません」と表示された場合は、幅または奥行きがどれだけ超えるかを確認してください。搬入経路や家具の高さ、扉を開けるために必要な寸法は別に測ってください。</p>
+    </section>
+  </main>
+  <p><a href="mailto:contact@munggostudio.com">contact@munggostudio.com</a></p>
+<footer>
+    <a href="../#en" lang="en">English support</a>
+    <a href="../privacy.html">プライバシーポリシー</a>
+  </footer>
+</body>
+</html>

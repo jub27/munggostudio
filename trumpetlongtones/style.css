@@ -1,0 +1,52 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #212926;
+  background: #f7f0e0;
+  line-height: 1.65;
+}
+
+body { margin: 0; }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-bottom: 1.35rem;
+  font-size: 0.875rem;
+}
+
+nav [aria-current="page"] { font-weight: 650; }
+
+main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 5vw, 3rem) clamp(1rem, 5vw, 2rem) 3rem;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  line-height: 1.12;
+  margin: 0 0 0.5rem;
+}
+
+.intro { color: #783d21; font-weight: 600; margin: 0 0 2rem; }
+h2 { font-size: 1.2rem; line-height: 1.25; margin: 1.8rem 0 0.45rem; }
+p { margin: 0 0 1rem; }
+a { color: #7e391d; text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid #7e391d; outline-offset: 3px; }
+footer { margin-top: 2rem; border-top: 1px solid #c6b9a8; padding: 1rem 0; }
+
+.demo-example { max-width: 23rem; margin: 1rem auto 1.75rem; }
+.demo-example img,
+.demo-example video {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #f7f0e0;
+  border: 1px solid #c6b9a8;
+  border-radius: 0.65rem;
+}
+.demo-example figcaption { margin-top: 0.65rem; font-size: 0.94rem; line-height: 1.5; }
