@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cross-stitch fabric calculator · Thimbletail</title>
+    <meta name="description" content="Enter the stitch count and the border you want on each side. Start with Fig, a 40 × 40 stitch chart.">
+    <link rel="canonical" href="https://apps.munggostudio.com/thimbletail/fabric/">
+    <link rel="alternate" hreflang="en" href="https://apps.munggostudio.com/thimbletail/fabric/">
+    <link rel="alternate" hreflang="ko" href="https://apps.munggostudio.com/thimbletail/fabric/ko/">
+    <link rel="alternate" hreflang="ja" href="https://apps.munggostudio.com/thimbletail/fabric/ja/">
+    <link rel="stylesheet" href="./calculator.css">
+    <script src="./calculator.js" defer></script>
+</head>
+<body>
+<header>
+    <a class="brand" href="../">Thimbletail</a>
+    <nav aria-label="Language"><a href="./" lang="en" hreflang="en" aria-current="page">English</a> <a href="./ko/" lang="ko" hreflang="ko">한국어</a> <a href="./ja/" lang="ja" hreflang="ja">日本語</a></nav>
+</header>
+<main>
+    <h1>Cross-stitch fabric calculator</h1>
+    <p>Enter the stitch count and the border you want on each side. Start with Fig, a 40 × 40 stitch chart.</p>
+    <div class="layout">
+        <form id="calculator">
+            <fieldset name="settings" disabled aria-label="Cross-stitch fabric calculator">
+                <label>Stitches across<input type="number" inputmode="numeric" name="width" min="1" step="1" required value="40"></label>
+                <label>Stitches down<input type="number" inputmode="numeric" name="height" min="1" step="1" required value="40"></label>
+                <label>Aida count<select name="count"><option value="14">14 stitches/in</option><option value="16" selected>16 stitches/in</option><option value="18">18 stitches/in</option></select></label>
+                <div class="allowance">
+                    <label for="border">Border on each side</label>
+                    <div class="pair">
+                        <input id="border" type="number" inputmode="decimal" name="margin" min="0" step="any" required value="2">
+                        <select name="unit" aria-label="Border unit"><option value="cm">cm</option><option value="in" selected>in</option></select>
+                    </div>
+                </div>
+            </fieldset>
+            <noscript><p>Enable JavaScript to change the measurements.</p></noscript>
+            <p id="invalid" role="status" hidden>Enter positive whole stitch counts and a border of zero or more.</p>
+            <div class="result" id="results" aria-live="polite" aria-atomic="true">
+                <h2>Fabric to cut</h2>
+                <strong id="cut-primary">6.5 × 6.5 in</strong>
+                <span id="cut-alternate">16.6 × 16.6 cm</span>
+                <p>Stitched area <b id="stitched">2.5 × 2.5 in</b></p>
+            </div>
+            <p>Cut sizes round up to the next 0.1 cm or ⅛ inch when needed.</p>
+        </form>
+        <aside>
+            <h2>Try the Fig chart</h2>
+            <figure>
+                <img src="./fig-chart.png" width="480" height="480" alt="Detail of Fig’s pet portrait on a counted cross-stitch grid">
+                <figcaption>Fig · 40 × 40 stitches, exported from Thimbletail</figcaption>
+            </figure>
+            <p><a href="./../Fig-A4.pdf">A4 chart and thread key (PDF)</a><br>
+            <a href="./../Fig-US-Letter.pdf">US Letter chart and thread key (PDF)</a></p>
+            <p><a href="https://apps.apple.com/app/apple-store/id6840609547?pt=129637389&amp;ct=fabric-size&amp;mt=8">Make a pet chart in Thimbletail</a></p>
+        </aside>
+    </div>
+</main>
+<footer><a href="../">Thimbletail support</a><a href="mailto:contact@munggostudio.com">contact@munggostudio.com</a></footer>
+</body>
+</html>

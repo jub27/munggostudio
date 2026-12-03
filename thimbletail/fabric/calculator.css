@@ -1,0 +1,35 @@
+:root{color-scheme:light;font:100%/1.55 system-ui,sans-serif;color:#202c26;background:#faf9f4}
+*{box-sizing:border-box}
+body{max-width:64rem;margin:0 auto;padding:0 clamp(1rem,4vw,3rem)}
+a{color:#22583c;text-underline-offset:.22em}
+header,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+header,footer{justify-content:space-between;padding:1.1rem 0;border-bottom:1px solid #cccec0}
+header .brand{font:600 1.35rem Georgia,serif;color:#24352c;text-decoration:none}
+nav{gap:.8rem;font-size:.95rem}
+nav [aria-current]{font-weight:700}
+main{margin:2.25rem 0 3rem}
+h1,h2{font-family:Georgia,serif;line-height:1.15}
+h1{max-width:43rem;text-wrap:balance;font-size:clamp(2rem,5vw,3.8rem);margin:0}
+:lang(ko) h1{word-break:keep-all}
+main>p{max-width:43rem;margin:.75rem 0 2rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(13rem,1fr);gap:clamp(1.75rem,5vw,4rem);align-items:start}
+fieldset{margin:0;padding:0;border:0;display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+fieldset:disabled{opacity:.6}
+label{display:block;font-weight:650}
+input,select{display:block;width:100%;min-width:0;max-width:100%;margin-top:.3rem;border:1px solid #7e887b;border-radius:5px;background:white;color:#1c3225;min-height:2.8rem;padding:.4rem .55rem;font:inherit}
+a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #396d54;outline-offset:3px}
+.allowance{grid-column:1/-1}
+.allowance .pair{display:grid;grid-template-columns:minmax(0,1fr) 6rem;gap:.55rem}
+.result{border-top:2px solid #496b51;background:#eaf0e4;padding:1rem 1.25rem;margin-top:1.5rem;border-radius:0 0 .4rem .4rem}
+.result h2,aside h2{margin:0 0 .45rem;font-size:1.4rem}
+.result strong,.result span{display:block;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.result strong{font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.25}
+.result p{margin:.65rem 0 0}
+#invalid{color:#7c321f}
+aside{border-top:1px solid #b6bcae;padding-top:.8rem}
+figure{margin:0 0 1rem}
+figure img{display:block;width:100%;max-width:19rem;height:auto;background:#e2e5d8}
+figcaption{margin:.45rem 0;color:#465447;font-size:.95rem}
+footer{border-top:1px solid #cccec0;border-bottom:0}
+[hidden]{display:none!important}
+@media(max-width:42rem){.layout{grid-template-columns:minmax(0,1fr)}figure img{max-width:15rem}}

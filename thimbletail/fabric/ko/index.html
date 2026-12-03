@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>십자수 원단 크기 계산기 · Thimbletail</title>
+    <meta name="description" content="도안의 가로·세로 칸 수와 사방에 남길 여백을 입력하세요. 기본값은 피그의 40 × 40칸 도안입니다.">
+    <link rel="canonical" href="https://apps.munggostudio.com/thimbletail/fabric/ko/">
+    <link rel="alternate" hreflang="en" href="https://apps.munggostudio.com/thimbletail/fabric/">
+    <link rel="alternate" hreflang="ko" href="https://apps.munggostudio.com/thimbletail/fabric/ko/">
+    <link rel="alternate" hreflang="ja" href="https://apps.munggostudio.com/thimbletail/fabric/ja/">
+    <link rel="stylesheet" href="../calculator.css">
+    <script src="../calculator.js" defer></script>
+</head>
+<body>
+<header>
+    <a class="brand" href="../../#ko">Thimbletail</a>
+    <nav aria-label="Language"><a href="../" lang="en" hreflang="en">English</a> <a href="../ko/" lang="ko" hreflang="ko" aria-current="page">한국어</a> <a href="../ja/" lang="ja" hreflang="ja">日本語</a></nav>
+</header>
+<main>
+    <h1>십자수 원단 크기 계산기</h1>
+    <p>도안의 가로·세로 칸 수와 사방에 남길 여백을 입력하세요. 기본값은 피그의 40 × 40칸 도안입니다.</p>
+    <div class="layout">
+        <form id="calculator">
+            <fieldset name="settings" disabled aria-label="십자수 원단 크기 계산기">
+                <label>가로 칸 수<input type="number" inputmode="numeric" name="width" min="1" step="1" required value="40"></label>
+                <label>세로 칸 수<input type="number" inputmode="numeric" name="height" min="1" step="1" required value="40"></label>
+                <label>아이다 원단 카운트<select name="count"><option value="14">14카운트</option><option value="16" selected>16카운트</option><option value="18">18카운트</option></select></label>
+                <div class="allowance">
+                    <label for="border">한쪽 여백</label>
+                    <div class="pair">
+                        <input id="border" type="number" inputmode="decimal" name="margin" min="0" step="any" required value="5">
+                        <select name="unit" aria-label="여백 단위"><option value="cm" selected>cm</option><option value="in">in</option></select>
+                    </div>
+                </div>
+            </fieldset>
+            <noscript><p>치수를 바꾸려면 자바스크립트를 켜 주세요.</p></noscript>
+            <p id="invalid" role="status" hidden>가로·세로는 1 이상의 정수, 여백은 0 이상의 수로 입력하세요.</p>
+            <div class="result" id="results" aria-live="polite" aria-atomic="true">
+                <h2>재단할 원단 크기</h2>
+                <strong id="cut-primary">16.4 × 16.4 cm</strong>
+                <span id="cut-alternate">6.5 × 6.5 in</span>
+                <p>완성 도안 크기 <b id="stitched">6.35 × 6.35 cm</b></p>
+            </div>
+            <p>재단 치수는 부족하지 않게 0.1cm 또는 ⅛인치 단위로 올림합니다.</p>
+        </form>
+        <aside>
+            <h2>피그 도안으로 시작하기</h2>
+            <figure>
+                <img src="../fig-chart.png" width="480" height="480" alt="격자에 기호로 표시된 피그의 반려동물 십자수 도안">
+                <figcaption>피그 · Thimbletail에서 내보낸 40 × 40칸 도안</figcaption>
+            </figure>
+            <p><a href="../../Fig-A4.pdf">A4 도안과 실 색상표 (PDF)</a><br>
+            <a href="../../Fig-US-Letter.pdf">US Letter 도안과 실 색상표 (PDF)</a></p>
+            <p><a href="https://apps.apple.com/kr/app/apple-store/id6840609547?pt=129637389&amp;ct=fabric-size&amp;mt=8">Thimbletail에서 반려동물 도안 만들기</a></p>
+        </aside>
+    </div>
+</main>
+<footer><a href="../../#ko">Thimbletail 도움말</a><a href="mailto:contact@munggostudio.com">contact@munggostudio.com</a></footer>
+</body>
+</html>
