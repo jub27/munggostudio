@@ -46,8 +46,8 @@ GUIDE_TARGETS = {
         'trumpetlongtones': 'ko/',
     },
     'en': {'bakeordercost': '#en', 'mattealbum': '#en'},
-    'zh-Hans': {'carscreen': 'zh-hans/', 'nookspan': 'zh-hans/'},
-    'zh-Hant': {'carscreen': 'support/#zh-Hant', 'nookspan': 'zh-hant/'},
+    'zh-Hans': {'carscreen': 'zh-hans/', 'nookspan': 'zh-hans/', 'oventandem': 'zh-hans/'},
+    'zh-Hant': {'carscreen': 'support/#zh-Hant', 'nookspan': 'zh-hant/', 'oventandem': 'zh-hant/'},
 }
 
 def build(out):

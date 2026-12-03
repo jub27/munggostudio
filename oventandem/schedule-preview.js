@@ -13,6 +13,18 @@ const scheduleLabels = {
     clear: '손작업이 겹치지 않습니다.',
     conflict: (minutes, start, end) => `성형이 ${minutes}분 겹칩니다. ${start}~${end}`,
   },
+  'zh-Hans': {
+    locale: 'zh-CN',
+    previous: '前一天 ',
+    clear: '两份面团的整形时间没有重叠。',
+    conflict: (minutes, start, end) => `${start}–${end} 需要同时给两份面团整形，共 ${minutes} 分钟。`,
+  },
+  'zh-Hant': {
+    locale: 'zh-TW',
+    previous: '前一天 ',
+    clear: '兩份麵糰的整形時間沒有重疊。',
+    conflict: (minutes, start, end) => `${start}–${end} 需要同時為兩份麵糰整形，共 ${minutes} 分鐘。`,
+  },
   'pt-BR': {
     locale: 'pt-BR',
     previous: 'véspera, ',
