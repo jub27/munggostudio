@@ -48,8 +48,8 @@ GUIDE_TARGETS = {
         'chalkturns': 'ko/',
     },
     'en': {'bakeordercost': '#en', 'mattealbum': '#en'},
-    'zh-Hans': {'carscreen': 'zh-hans/', 'nookspan': 'zh-hans/', 'oventandem': 'zh-hans/'},
-    'zh-Hant': {'carscreen': 'support/#zh-Hant', 'nookspan': 'zh-hant/', 'oventandem': 'zh-hant/'},
+    'zh-Hans': {'carscreen': 'zh-hans/', 'nookspan': 'zh-hans/', 'oventandem': 'zh-hans/', 'mattealbum': 'zh-hans/'},
+    'zh-Hant': {'carscreen': 'support/#zh-Hant', 'nookspan': 'zh-hant/', 'oventandem': 'zh-hant/', 'mattealbum': 'zh-hant/'},
 }
 
 def build(out):

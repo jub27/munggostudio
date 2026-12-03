@@ -1,0 +1,16 @@
+.photo-guide { max-width: 52rem; }
+.photo-guide header, .photo-guide footer, .photo-guide section:not(#samples) { max-width: 42rem; }
+.photo-guide header nav { margin-block: 1rem; }
+.photo-guide .brand { font-weight: 650; color: var(--accent); margin-bottom: .35rem; }
+.frames { display: grid; gap: 1.3rem; margin-block: 1.2rem; }
+.frames figure { min-width: 0; margin: 0; }
+.frames img { display: block; width: 100%; height: auto; border: 1px solid var(--line); box-sizing: border-box; }
+.frames h3 { margin: .65rem 0 .25rem; font-size: 1.08rem; }
+.frames p { margin: .25rem 0 .5rem; }
+.frames a { display: inline-block; padding-block: .3rem; }
+.credit { font-size: .85rem; }
+.stores { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem .75rem; }
+.stores li { margin: 0; }
+.stores a { display: inline-block; padding: .45rem .65rem; border: 1px solid var(--line); border-radius: .25rem; }
+.photo-guide footer { margin-block-start: 2.1rem; padding-block-start: .5rem; border-top: 1px solid var(--line); }
+@media (min-width: 43rem) { .frames { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
