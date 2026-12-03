@@ -1,4 +1,22 @@
 const clearanceCopy = {
+  "pt-BR": {
+    title: "Quanto espaço sobra na frente do sofá?",
+    instruction: "Meça da parede de trás, ou da linha onde ficará o encosto, até o primeiro obstáculo à frente. Confira também a largura do espaço com uma trena.",
+    units: "Unidade",
+    unitNames: { cm: "Centímetros (cm)", in: "Polegadas (pol.)" },
+    unitSymbols: { in: "pol." },
+    space: "Profundidade disponível",
+    sofa: "Profundidade do sofá",
+    goal: "Largura desejada da passagem",
+    resultLabel: "Espaço livre na frente do sofá",
+    targetMet: "A passagem fica com {gap}, uma folga de {extra} além da largura desejada.",
+    exact: "A passagem fica com {gap}, exatamente a largura desejada.",
+    short: "A passagem fica com {gap}. Para chegar à largura desejada, reserve mais {short}.",
+    overflow: "O sofá ultrapassa a profundidade disponível em {over}.",
+    invalid: "Preencha as três medidas sem separador de milhar. As profundidades precisam ser maiores que zero. A largura desejada da passagem pode ser zero.",
+    cta: "Ver o Nookspan na App Store",
+    url: "https://apps.apple.com/br/app/id6840604644?pt=129637389&ct=nookspan-clearance-br&mt=8",
+  },
   en: {
     title: "How much space is left in front of your sofa?",
     instruction: "Measure from the back wall or the line where the back of the sofa will sit to the nearest obstacle in front. Check the available width separately.",

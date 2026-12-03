@@ -62,7 +62,7 @@ function mountClearanceTool(container) {
     const scaled = value / scale();
     // A small but measurable shortfall should not appear as zero.
     const formatter = scaled > 0 && scaled < 0.01 ? smallFieldFormat : displayFormat;
-    return formatter.format(scaled) + "\u00a0" + unitSelect.value;
+    return formatter.format(scaled) + "\u00a0" + (copy.unitSymbols?.[unitSelect.value] ?? unitSelect.value);
   }
 
   // Match the native app's tolerance in centimetres at the two fit boundaries.
@@ -126,7 +126,7 @@ function mountClearanceTool(container) {
       const value = centimetres[key] / scale();
       inputs[key].value = enteredValues[key][unitSelect.value] ?? inputValue(value);
     }
-    unitMarkers.forEach(marker => { marker.textContent = unitSelect.value; });
+    unitMarkers.forEach(marker => { marker.textContent = copy.unitSymbols?.[unitSelect.value] ?? unitSelect.value; });
     updateResult();
   });
 
