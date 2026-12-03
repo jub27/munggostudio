@@ -36,6 +36,8 @@ def build(out):
     icons = out / 'catalog-assets'
     icons.mkdir()
     shutil.copyfile(ROOT/'scripts/app-directory.css', icons/'directory.css')
+    shutil.copyfile(ROOT/'style.css', icons/'studio.css')
+    shutil.copyfile(ROOT/'assets/studio-icon.png', icons/'studio-icon.png')
     for slug, *_ in APPS:
         assert (ROOT/slug/'index.html').is_file(), slug
         shutil.copytree(ROOT/slug, out/slug, ignore=shutil.ignore_patterns('.*'))
@@ -47,8 +49,8 @@ def build(out):
         for slug, name, *captions in APPS:
             icon='plicostep' if slug=='plicostep-support' else slug
             url='/'+slug+'/'
-            if slug=='carscreen' and lang=='ko':
-                url+='ko/'
+            if slug=='carscreen' and lang in ['ko', 'zh-Hans']:
+                url+=lang.lower()+'/'
             elif slug=='nookspan' and lang.startswith('zh'):
                 url+=lang.lower()+'/'
             elif slug in ['mattealbum','bakeordercost'] and lang in ['en','ko']:
