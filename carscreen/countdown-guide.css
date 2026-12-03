@@ -1,0 +1,14 @@
+
+.guide {max-width: 64rem; padding-block: clamp(2rem, 6vw, 5rem)}
+.guide h1 {max-width: 17ch; margin: 0 0 1.2rem; font-size: clamp(2.3rem, 6vw, 4.8rem); line-height: 1.02; letter-spacing: -.035em; overflow-wrap: break-word}
+.guide h2 {margin: 0 0 .8rem; line-height:1.2; font-size:clamp(1.35rem,3vw,1.8rem)}
+.guide p,.guide li,.guide dd {line-height:1.55}
+.guide .intro {max-width:55ch; color:var(--quiet); font-size:1.12rem}
+.guide .game-links {margin-block:1.6rem 2.2rem}
+.guide .guide-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,18rem);gap:clamp(1.8rem,5vw,4rem)}
+.guide section {border-top:1px solid var(--line);padding-block:1.3rem}
+.guide ol {padding-inline-start:1.3rem}.guide li+li {margin-top:.55rem}
+.guide dl {display:grid;grid-template-columns:minmax(6rem,auto) 1fr;gap:.6rem 1.2rem}.guide dd {margin:0}.guide dt {font-weight:700}
+.guide figure {margin:0 auto 2rem;max-width:13rem}.guide img {display:block;width:100%;height:auto;border-radius:.6rem}.guide figcaption {font-size:.85rem;color:var(--quiet);margin-top:.5rem}
+.guide a {overflow-wrap:anywhere}.guide .contact {margin-block:1.8rem}.guide .langs {display:flex;gap:1rem;flex-wrap:wrap}
+@media(max-width:43rem){.guide .guide-grid{grid-template-columns:1fr}.guide aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.guide dl{grid-template-columns:1fr;gap:.25rem}.guide dd+dt{margin-top:.5rem}}
