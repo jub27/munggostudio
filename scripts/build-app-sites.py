@@ -29,6 +29,27 @@ LANGS = [
     ('zh-Hant', 'zh-hant/', '繁體中文', 'App 指南', '選擇 App，查看使用說明與隱私權政策。', '工作室'),
 ]
 
+
+# Relative to each app's home page. A missing translation opens its default guide.
+GUIDE_TARGETS = {
+    'ko': {
+        'carscreen': 'ko/',
+        'plicostep-support': '#ko',
+        'nookspan': '#ko',
+        'thimbletail': '#ko',
+        'sillbeam': '#ko',
+        'oventandem': '#ko',
+        'groundreel': '#ko',
+        'patternslice': 'ko/',
+        'bakeordercost': '#ko',
+        'mattealbum': '#ko',
+        'trumpetlongtones': 'ko/',
+    },
+    'en': {'bakeordercost': '#en', 'mattealbum': '#en'},
+    'zh-Hans': {'carscreen': 'zh-hans/', 'nookspan': 'zh-hans/'},
+    'zh-Hant': {'carscreen': 'support/#zh-Hant', 'nookspan': 'zh-hant/'},
+}
+
 def build(out):
     if out.exists() and any(out.iterdir()):
         raise SystemExit('Choose an empty output directory.')
@@ -49,13 +70,7 @@ def build(out):
         tiles=[]
         for slug, name, *captions in APPS:
             icon='plicostep' if slug=='plicostep-support' else slug
-            url='/'+slug+'/'
-            if slug=='carscreen' and lang in ['ko', 'zh-Hans']:
-                url+=lang.lower()+'/'
-            elif slug=='nookspan' and lang.startswith('zh'):
-                url+=lang.lower()+'/'
-            elif slug in ['mattealbum','bakeordercost'] and lang in ['en','ko']:
-                url+='#'+lang
+            url = f'/{slug}/' + GUIDE_TARGETS[lang].get(slug, '')
             tiles.append(f'<li><a href="{url}"><img src="/catalog-assets/{icon}.png" alt="" width="56" height="56"><span><strong>{name}</strong><small>{captions[n]}</small></span></a></li>')
         head=f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} · MungGo Studio</title><link rel="canonical" href="{DOMAIN}/{path}"><link rel="stylesheet" href="/catalog-assets/directory.css">'
         body=f'<header><a class="brand" href="https://munggostudio.com/{path}">MungGo Studio</a><nav aria-label="Language">{nav}</nav></header><main><h1>{title}</h1><p>{intro}</p><ul>{"".join(tiles)}</ul></main><footer><a href="https://munggostudio.com/{path}">{studio}</a><a href="mailto:contact@munggostudio.com">contact@munggostudio.com</a></footer>'
