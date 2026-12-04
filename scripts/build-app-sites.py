@@ -83,7 +83,10 @@ def build_studio(stage):
                          for p in public.rglob('index.html'))
     routes = {'apps': APP_FOLDERS, 'directories': directories}
     (stage / 'routes.json').write_text(json.dumps(routes, indent=2) + '\n')
-    (public / '_headers').write_text('/*\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n')
+    (public / '_headers').write_text(
+        '/*\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n'
+        '/heroes-keep-out/*\n  X-Robots-Tag: noindex\n'
+    )
     digest = sha256()
     for file in sorted(public.rglob('*')):
         if file.is_file():
