@@ -14,8 +14,6 @@ const clearanceCopy = {
     short: "A passagem fica com {gap}. Para chegar à largura desejada, reserve mais {short}.",
     overflow: "O sofá ultrapassa a profundidade disponível em {over}.",
     invalid: "Preencha as três medidas sem separador de milhar. As profundidades precisam ser maiores que zero. A largura desejada da passagem pode ser zero.",
-    cta: "Ver o Nookspan na App Store",
-    url: "https://apps.apple.com/br/app/id6840604644?pt=129637389&ct=nookspan-clearance-br&mt=8",
   },
   en: {
     title: "How much space is left in front of your sofa?",
@@ -30,8 +28,6 @@ const clearanceCopy = {
     short: "{gap} of space in front, {short} short of your walkway goal.",
     overflow: "The sofa is {over} deeper than the available space.",
     invalid: "Enter all three measurements without thousands separators. Space depth and sofa depth must be greater than zero. The walkway goal can be zero or more.",
-    cta: "See Nookspan’s sofa layout comparison on the App Store",
-    url: "https://apps.apple.com/app/nookspan-furniture-fit/id6840604644?l=en&pt=129637389&ct=nookspan-clearance-en&mt=8&ppid=7ad083bf-30b2-4edd-acf5-d05fe852cd8d",
   },
   ko: {
     title: "소파 앞에 통로가 얼마나 남을까요?",
@@ -46,8 +42,6 @@ const clearanceCopy = {
     short: "소파 앞에 {gap} 남습니다. 목표 통로 폭보다 {short} 부족합니다.",
     overflow: "소파가 사용 가능한 공간보다 {over} 더 깊습니다.",
     invalid: "치수 세 개를 천 단위 구분 기호 없이 입력하세요. 공간과 소파의 깊이는 0보다 커야 하고, 목표 통로 폭은 0 이상이어야 합니다.",
-    cta: "App Store에서 Nookspan 소파 배치 비교 보기",
-    url: "https://apps.apple.com/kr/app/nookspan-furniture-fit/id6840604644?l=ko&pt=129637389&ct=nookspan-clearance-ko&mt=8&ppid=7ad083bf-30b2-4edd-acf5-d05fe852cd8d",
   },
   de: {
     title: "Wie viel Platz bleibt vor deinem Sofa?",
@@ -62,8 +56,6 @@ const clearanceCopy = {
     short: "Vor dem Sofa bleiben {gap} frei. Zur gewünschten Durchgangsbreite fehlen {short}.",
     overflow: "Das Sofa ist {over} tiefer als der verfügbare Platz.",
     invalid: "Gib alle drei Maße ohne Tausendertrennzeichen ein. Stellplatz und Sofa brauchen jeweils eine Tiefe größer als null. Die gewünschte Durchgangsbreite darf null oder größer sein.",
-    cta: "Nookspans Sofa-Vergleich im App Store ansehen",
-    url: "https://apps.apple.com/de/app/nookspan-furniture-fit/id6840604644?l=de&pt=129637389&ct=nookspan-clearance-de&mt=8&ppid=7ad083bf-30b2-4edd-acf5-d05fe852cd8d",
   },
   es: {
     title: "¿Cuánto espacio queda delante del sofá?",
@@ -78,8 +70,6 @@ const clearanceCopy = {
     short: "Quedan {gap} libres delante del sofá. Faltan {short} para el ancho de paso deseado.",
     overflow: "El fondo del sofá supera en {over} el espacio disponible.",
     invalid: "Introduce las tres medidas sin separador de miles. El fondo disponible y el del sofá deben ser mayores que cero. El ancho de paso deseado puede ser cero o más.",
-    cta: "Ver en el App Store cómo comparar posiciones del sofá",
-    url: "https://apps.apple.com/es/app/nookspan-furniture-fit/id6840604644?l=es&pt=129637389&ct=nookspan-clearance-es&mt=8&ppid=7ad083bf-30b2-4edd-acf5-d05fe852cd8d",
   },
   ja: {
     title: "ソファの手前にどれだけ余裕が残る？",
@@ -94,8 +84,6 @@ const clearanceCopy = {
     short: "ソファの手前に{gap}残ります。目標の通路幅まで{short}足りません。",
     overflow: "ソファの奥行きが設置スペースを{over}超えています。",
     invalid: "3つの寸法を桁区切りなしで入力してください。スペースとソファの奥行きは0より大きくし、通路幅は0以上にしてください。",
-    cta: "App StoreでNookspanのソファ配置比較を見る",
-    url: "https://apps.apple.com/jp/app/nookspan-furniture-fit/id6840604644?l=ja&pt=129637389&ct=nookspan-clearance-ja&mt=8&ppid=7ad083bf-30b2-4edd-acf5-d05fe852cd8d",
   },
   "zh-Hans": {
     title: "沙发前能留多宽的过道？",
@@ -111,8 +99,6 @@ const clearanceCopy = {
     short: "沙发前还剩 {gap}，比想预留的过道窄 {short}。",
     overflow: "沙发比可用空间深 {over}，这个方向放不下。",
     invalid: "请填写全部三项尺寸，不要使用千位分隔符。空间和沙发的深度必须大于 0，过道宽度可以为 0。",
-    cta: "在 App Store 查看 Nookspan",
-    url: "https://apps.apple.com/cn/app/apple-store/id6840604644?pt=129637389&ct=nookspan-clearance-cn&mt=8",
   },
   "zh-Hant": {
     title: "沙發前能留多寬的走道？",
@@ -128,7 +114,5 @@ const clearanceCopy = {
     short: "沙發前還剩 {gap}，比想保留的走道窄 {short}。",
     overflow: "沙發比可用空間深 {over}，這個方向放不下。",
     invalid: "請填寫全部三項尺寸，不要使用千分位符號。空間和沙發的深度必須大於 0，走道寬度可以為 0。",
-    cta: "在 App Store 查看 Nookspan",
-    url: "https://apps.apple.com/tw/app/apple-store/id6840604644?pt=129637389&ct=nookspan-clearance-tw&mt=8",
   },
 };

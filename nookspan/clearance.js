@@ -130,9 +130,7 @@ function mountClearanceTool(container) {
     updateResult();
   });
 
-  const storeLink = element("a", copy.cta);
-  storeLink.href = copy.url;
-  container.append(title, introduction, unitLabel, grid, output, storeLink);
+  container.append(title, introduction, unitLabel, grid, output);
   updateResult();
 }
 
