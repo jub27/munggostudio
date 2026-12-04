@@ -13,10 +13,9 @@ APPS = [
     ('carscreen', 'CarScreen', 'CarPlay 위젯', 'CarPlay widgets', 'CarPlay 小组件', 'CarPlay 小工具'),
     ('plicostep-support', 'PlicoStep', '안무 동선과 리허설', 'Dance formations and rehearsal', '舞蹈队形与排练', '舞蹈隊形與排練'),
     ('thimbletail', 'Thimbletail', '반려동물 십자수 도안', 'Pet cross-stitch patterns', '宠物十字绣图案', '寵物十字繡圖案'),
-    ('groundreel', 'GroundReel', '방문별 현장 사진 기록', 'Site photos by visit', '按次记录现场照片', '依次記錄現場照片'),
 ]
 # Keep old support, privacy and deep-link URLs accessible to existing customers.
-SUPPORT_ONLY = ('bakeordercost', 'chalkturns', 'mattealbum', 'nookspan', 'oventandem',
+SUPPORT_ONLY = ('bakeordercost', 'chalkturns', 'groundreel', 'mattealbum', 'nookspan', 'oventandem',
                 'patternslice', 'sillbeam', 'trumpetlongtones')
 APP_FOLDERS = [app[0] for app in APPS] + list(SUPPORT_ONLY)
 
@@ -30,7 +29,7 @@ LANGS = [
 
 # Relative to each app's home page. A missing translation opens its default guide.
 GUIDE_TARGETS = {
-    'ko': {'carscreen': 'ko/', 'plicostep-support': '#ko', 'thimbletail': '#ko', 'groundreel': '#ko'},
+    'ko': {'carscreen': 'ko/', 'plicostep-support': '#ko', 'thimbletail': '#ko'},
     'en': {},
     'zh-Hans': {'carscreen': 'zh-hans/'},
     'zh-Hant': {'carscreen': 'support/#zh-Hant'},
