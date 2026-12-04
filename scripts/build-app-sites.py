@@ -11,12 +11,10 @@ DOMAIN = 'https://apps.munggostudio.com'
 # App directory, product name and short description in catalog language order.
 APPS = [
     ('carscreen', 'CarScreen', 'CarPlay 위젯', 'CarPlay widgets', 'CarPlay 小组件', 'CarPlay 小工具'),
-    ('plicostep-support', 'PlicoStep', '안무 동선과 리허설', 'Dance formations and rehearsal', '舞蹈队形与排练', '舞蹈隊形與排練'),
-    ('thimbletail', 'Thimbletail', '반려동물 십자수 도안', 'Pet cross-stitch patterns', '宠物十字绣图案', '寵物十字繡圖案'),
 ]
 # Keep old support, privacy and deep-link URLs accessible to existing customers.
 SUPPORT_ONLY = ('bakeordercost', 'chalkturns', 'groundreel', 'mattealbum', 'nookspan', 'oventandem',
-                'patternslice', 'sillbeam', 'trumpetlongtones')
+                'patternslice', 'plicostep-support', 'sillbeam', 'thimbletail', 'trumpetlongtones')
 APP_FOLDERS = [app[0] for app in APPS] + list(SUPPORT_ONLY)
 
 LANGS = [
@@ -29,7 +27,7 @@ LANGS = [
 
 # Relative to each app's home page. A missing translation opens its default guide.
 GUIDE_TARGETS = {
-    'ko': {'carscreen': 'ko/', 'plicostep-support': '#ko', 'thimbletail': '#ko'},
+    'ko': {'carscreen': 'ko/'},
     'en': {},
     'zh-Hans': {'carscreen': 'zh-hans/'},
     'zh-Hant': {'carscreen': 'support/#zh-Hant'},
